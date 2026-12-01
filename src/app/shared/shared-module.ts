@@ -39,7 +39,6 @@ const COMPARTILHADOS = [
   FormsModule,
   ReactiveFormsModule,
   RouterLink,
-  // TODO 2 (IMAGENS) - parte A: acrescente aqui a diretiva de imagens otimizadas (já importada no topo):
   NgOptimizedImage,
   NgxMaskDirective, // biblioteca de terceiros: atributo mask="..."
   ...MATERIAL,

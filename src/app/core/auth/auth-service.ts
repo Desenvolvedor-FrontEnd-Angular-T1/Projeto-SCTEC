@@ -10,11 +10,10 @@ import { Service, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable, map, switchMap, tap } from 'rxjs';
 import { Credenciais, RespostaLogin, Usuario } from '@shared/models/usuario';
-// TODO 4 - parte C: descomente depois de criar o alias @env no tsconfig.json (parte B):
 import { environment } from '@env/environment';
 
 // Aula 3: o endereço da API vem do ENVIRONMENT (muda entre desenvolvimento e produção)
-export const API_AUTH = environment.apiAuth; // TODO 4 - parte C: troque por environment.apiAuth
+export const API_AUTH = environment.apiAuth;
 const CHAVE_TOKEN = 'sctec.token';
 const CHAVE_USUARIO = 'sctec.usuario';
 

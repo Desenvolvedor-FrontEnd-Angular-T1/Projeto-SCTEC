@@ -14,7 +14,6 @@ import { provideNgxMask } from 'ngx-mask';
 import { authInterceptor } from '@core/auth/auth-interceptor';
 import * as cursosEffects from '@core/state/cursos.effects';
 import { cursosFeature } from '@core/state/cursos.feature';
-// TODO 4 - parte C: depois do alias @env (parte B), descomente a linha abaixo:
 import { environment } from '@env/environment';
 import { routes } from './app.routes';
 
@@ -23,8 +22,6 @@ registerLocaleData(localePt);
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    // TODO 3 - parte C (PRELOADING): depois que a tela abre, baixe os outros chunks em segundo plano.
-    //   Troque a linha abaixo por:  provideRouter(routes, withPreloading(PreloadAllModules)),
     provideRouter(routes, withPreloading(PreloadAllModules)),
     // Aula 2: todo pedido HTTP passa pelo authInterceptor (coloca o token)
     provideHttpClient(withInterceptors([authInterceptor])),

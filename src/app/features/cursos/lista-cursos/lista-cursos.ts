@@ -39,10 +39,6 @@ export class ListaCursos implements OnInit {
     this.store.dispatch(CursosActions.cancelarInscricao({ cursoId }));
   }
 
-  // TODO 3 (COMPUTED) - parte A: este MÉTODO é chamado pelo template em CADA cartão, a cada verificação.
-  // Troque-o por um computed(), que calcula UMA vez e só recalcula quando inscritos() muda:
-  //   protected readonly inscritosSet = computed(() => new Set(this.inscritos()));
-  // (o computed já está importado no topo). Depois faça a parte B no lista-cursos.html.
   protected readonly inscritosSet = computed(() => new Set(this.inscritos()));
   
   tentarNovamente(): void {
