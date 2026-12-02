@@ -7,6 +7,8 @@ import { Store } from '@ngrx/store';
 import { CursosActions } from '@core/state/cursos.actions';
 import { cursosFeature } from '@core/state/cursos.feature';
 import { SharedModule } from '@shared';
+import { signal } from '@angular/core';
+import { filtrarCursos } from '@shared';
 
 @Component({
   selector: 'app-lista-cursos',
@@ -22,6 +24,14 @@ export class ListaCursos implements OnInit {
   protected readonly carregando = this.store.selectSignal(cursosFeature.selectCarregando);
   protected readonly erro = this.store.selectSignal(cursosFeature.selectErro);
   protected readonly inscritos = this.store.selectSignal(cursosFeature.selectInscritos);
+
+  // TODO 6 (parte A - BUSCA): os testes "a busca..." do lista-cursos.spec.ts estão vermelhos.
+  //   Crie aqui (importe signal de @angular/core e filtrarCursos de @shared):
+  //     protected readonly termo = signal('');
+  //     protected readonly cursosFiltrados = computed(() => filtrarCursos(this.cursos(), this.termo()));
+  //     buscar(termo: string): void {
+  //       this.termo.set(termo);
+  //     }
 
   ngOnInit(): void {
     // Só busca na API se a lista ainda estiver vazia (a Store funciona como um cache)
@@ -40,6 +50,13 @@ export class ListaCursos implements OnInit {
   }
 
   protected readonly inscritosSet = computed(() => new Set(this.inscritos()));
+
+  // BUSCA
+  protected readonly termo = signal('');
+  protected readonly cursosFiltrados = computed(() => filtrarCursos(this.cursos(), this.termo()));
+  buscar(termo: string): void {
+    this.termo.set(termo);
+  }
   
   tentarNovamente(): void {
     this.store.dispatch(CursosActions.carregar());

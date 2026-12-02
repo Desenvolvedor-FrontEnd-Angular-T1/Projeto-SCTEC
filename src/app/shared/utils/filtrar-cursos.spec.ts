@@ -16,7 +16,7 @@ describe('filtrarCursos', () => {
   });
 
   it('encontra pela área', () => {
-   expect(filtrarCursos(CURSOS_FALSOS, 'front')).toEqual([ANGULAR]);
+    expect(filtrarCursos(CURSOS_FALSOS, 'front')).toEqual([ANGULAR]);
   });
 
   it('ignora espaços sobrando', () => {

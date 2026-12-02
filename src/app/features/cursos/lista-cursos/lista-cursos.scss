@@ -61,3 +61,7 @@
 
   &.erro { color: var(--erro); }
 }
+
+// Semana 8: campo de busca
+.busca { width: 100%; max-width: 480px; }
+.resultado { color: var(--texto-suave); font-size: 14px; }
