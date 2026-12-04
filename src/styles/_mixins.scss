@@ -30,7 +30,11 @@
 }
 
 // FOCO VISÍVEL: acessibilidade para quem navega pelo teclado (Tab).
+// TODO 5 (parte B): no mixin abaixo troque var(--laranja) por var(--foco).
+// _mixins.scss
+
 @mixin foco-visivel {
-  outline: 3px solid var(--laranja);
+  outline: 3px solid var(--foco);
   outline-offset: 2px;
 }
+

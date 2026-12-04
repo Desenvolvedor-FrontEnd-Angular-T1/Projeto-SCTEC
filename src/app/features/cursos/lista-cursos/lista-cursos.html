@@ -16,18 +16,21 @@
     <button mat-stroked-button type="button" (click)="tentarNovamente()">Tentar novamente</button>
   </div>
 } @else {
- 
-    <mat-form-field appearance="outline" class="busca">
-      <mat-label>Buscar curso por nome ou área</mat-label>
-      <input matInput type="search" #campo (input)="buscar(campo.value)" />
-      <mat-icon matPrefix aria-hidden="true">search</mat-icon>
-    </mat-form-field>
-    <p class="resultado" role="status">{{ cursosFiltrados().length }} de {{ cursos().length }} cursos</p>
-    <!-- Depois, no @for, troque cursos() por cursosFiltrados().
-    Rode os testes e LEIA o novo erro (NG02953). Para corrigir, troque:
-      [priority]="$first"   por   [priority]="curso.id === cursos()[0].id" -->
+  <!-- Semana 8: busca por nome ou área -->
+  <mat-form-field appearance="outline" class="busca">
+    <mat-label>Buscar curso por nome ou área</mat-label>
+    <input matInput type="search" #campo (input)="buscar(campo.value)" />
+    <mat-icon matPrefix aria-hidden="true">search</mat-icon>
+  </mat-form-field>
+  <!-- role="status": o leitor de tela anuncia a mudança sem tirar o foco do campo -->
+  <p class="resultado" role="status">{{ cursosFiltrados().length }} de {{ cursos().length }} cursos</p>
+
   <div class="lista">
     @for (curso of cursosFiltrados(); track curso.id) {
+      <!-- TODO 3 (CARTÃO ACESSÍVEL):
+        a) há DUAS imagens iguais no cartão: apague a segunda (a que usa [src]);
+        b) no botão "Inscrever":        [attr.aria-label]="'Inscrever em ' + curso.nome"
+        c) no botão "Inscrito · cancelar": [attr.aria-label]="'Inscrito · cancelar: ' + curso.nome" -->
       <mat-card appearance="outlined" class="curso" [class.inscrito]="inscritosSet().has(curso.id)">
         
             <img
@@ -39,7 +42,6 @@
               [alt]="'Capa do curso ' + curso.nome"
             />
        
-        <!-- <img mat-card-image [src]="curso.imagem" [alt]="'Capa do curso ' + curso.nome" loading="lazy" /> -->
         <mat-card-header>
           <mat-card-title>{{ curso.nome }}</mat-card-title>
           <mat-card-subtitle>{{ curso.area }} · {{ curso.nivel }}</mat-card-subtitle>
@@ -52,11 +54,11 @@
             <mat-icon>schedule</mat-icon> {{ curso.cargaHoraria }} h
           </span>
           @if (inscritosSet().has(curso.id)) {
-            <button mat-stroked-button type="button" (click)="cancelar(curso.id)">
+            <button mat-stroked-button type="button" (click)="cancelar(curso.id)" [attr.aria-label]="'Inscrito · cancelar: ' + curso.nome">
               <mat-icon>check_circle</mat-icon> Inscrito · cancelar
             </button>
           } @else {
-            <button mat-flat-button type="button" (click)="inscrever(curso.id)">
+            <button mat-flat-button type="button" (click)="inscrever(curso.id)" [attr.aria-label]="'Inscrever em ' + curso.nome">
               <mat-icon>add</mat-icon> Inscrever
             </button>
           }

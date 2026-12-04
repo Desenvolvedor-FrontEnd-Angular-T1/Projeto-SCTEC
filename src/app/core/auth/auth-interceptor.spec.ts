@@ -29,31 +29,26 @@ describe('authInterceptor', () => {
   afterEach(() => api.verify());
 
   it('coloca o token nos pedidos para a NOSSA API', () => {
-    // TODO 2: verifique o cabeçalho Authorization e o logout
-    // Código esperado (escreva você mesmo, sem copiar e colar):
-      http.get(`${API_AUTH}/me`).subscribe();
-      const pedido = api.expectOne(`${API_AUTH}/me`);
-      expect(pedido.request.headers.get('Authorization')).toBe('Bearer abc123');
-      pedido.flush({});
-    // fail('TODO 2: escreva este teste');
+    http.get(`${API_AUTH}/me`).subscribe();
+
+    const pedido = api.expectOne(`${API_AUTH}/me`);
+    expect(pedido.request.headers.get('Authorization')).toBe('Bearer abc123');
+    pedido.flush({});
   });
 
   it('NÃO envia o token para outros sites', () => {
-    // TODO 2: verifique o cabeçalho Authorization e o logout
-    // Código esperado (escreva você mesmo, sem copiar e colar):
-      http.get('https://viacep.com.br/ws/88010000/json/').subscribe();
-      const pedido = api.expectOne('https://viacep.com.br/ws/88010000/json/');
-      expect(pedido.request.headers.has('Authorization')).toBeFalse();
-      pedido.flush({});
-    // fail('TODO 2: escreva este teste');
+    http.get('https://viacep.com.br/ws/88010000/json/').subscribe();
+
+    const pedido = api.expectOne('https://viacep.com.br/ws/88010000/json/');
+    expect(pedido.request.headers.has('Authorization')).toBeFalse();
+    pedido.flush({});
   });
 
   it('faz logout quando a API responde 401', () => {
-    // TODO 2: verifique o cabeçalho Authorization e o logout
-    // Código esperado (escreva você mesmo, sem copiar e colar):
-      http.get(`${API_AUTH}/me`).subscribe({ error: () => undefined });
-      api.expectOne(`${API_AUTH}/me`).flush('', { status: 401, statusText: 'Unauthorized' });
-      expect(logout).toHaveBeenCalledTimes(1);
-    // fail('TODO 2: escreva este teste');
+    http.get(`${API_AUTH}/me`).subscribe({ error: () => undefined });
+
+    api.expectOne(`${API_AUTH}/me`).flush('', { status: 401, statusText: 'Unauthorized' });
+
+    expect(logout).toHaveBeenCalledTimes(1);
   });
 });

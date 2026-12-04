@@ -35,28 +35,24 @@ describe('guards de rota', () => {
   });
 
   it('visitante é enviado ao login, guardando o destino', async () => {
-    // TODO 3: navegue com RouterTestingHarness e confira a URL
-    // Código esperado (escreva você mesmo, sem copiar e colar):
-      await RouterTestingHarness.create('/inscricoes');
-      expect(TestBed.inject(Router).url).toBe('/login?returnUrl=%2Finscricoes');
-    // fail('TODO 3: escreva este teste');
+    await RouterTestingHarness.create('/inscricoes');
+
+    expect(TestBed.inject(Router).url).toBe('/login?returnUrl=%2Finscricoes');
   });
 
   it('usuário logado entra em /inscricoes', async () => {
-    // TODO 3: navegue com RouterTestingHarness e confira a URL
-    // Código esperado (escreva você mesmo, sem copiar e colar):
-      usuario.set(ALUNO);
-      await RouterTestingHarness.create('/inscricoes');
-      expect(TestBed.inject(Router).url).toBe('/inscricoes');
-    // fail('TODO 3: escreva este teste');
+    usuario.set(ALUNO);
+
+    await RouterTestingHarness.create('/inscricoes');
+
+    expect(TestBed.inject(Router).url).toBe('/inscricoes');
   });
 
   it('aluno não entra na área admin', async () => {
-    // TODO 3: navegue com RouterTestingHarness e confira a URL
-    // Código esperado (escreva você mesmo, sem copiar e colar):
-      usuario.set(ALUNO);
-      await RouterTestingHarness.create('/admin');
-      expect(TestBed.inject(Router).url).toBe('/acesso-negado');
-    // fail('TODO 3: escreva este teste');
+    usuario.set(ALUNO);
+
+    await RouterTestingHarness.create('/admin');
+
+    expect(TestBed.inject(Router).url).toBe('/acesso-negado');
   });
 });

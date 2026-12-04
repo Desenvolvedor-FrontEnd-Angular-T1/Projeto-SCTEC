@@ -56,44 +56,29 @@ describe('ListaCursos (integração)', () => {
   });
 
   it('mostra um cartão para cada curso', async () => {
-    // TODO 5: responda a API falsa e confira a TELA
-    // Código esperado (escreva você mesmo, sem copiar e colar):
-      await responderApi();
-      expect(cartoes().length).toBe(2);
-      expect(tela.textContent).toContain('Desenvolvimento Front-End com Angular');
-    // fail('TODO 5: escreva este teste');
+    await responderApi();
+
+    expect(cartoes().length).toBe(2);
+    expect(tela.textContent).toContain('Desenvolvimento Front-End com Angular');
   });
 
   it('mostra a mensagem de erro quando a API falha', async () => {
-    // TODO 5: responda a API falsa e confira a TELA
-    // Código esperado (escreva você mesmo, sem copiar e colar):
-    //   api.expectOne('api/cursos.json').flush('', { status: 500, statusText: 'Erro' });
-    //   await fixture.whenStable();
-    //   expect(tela.querySelector('[role="alert"]')?.textContent).toContain('Não foi possível carregar');
     api.expectOne('api/cursos.json').flush('', { status: 500, statusText: 'Erro' });
     await fixture.whenStable();
+
     expect(tela.querySelector('[role="alert"]')?.textContent).toContain('Não foi possível carregar');
-    // fail('TODO 5: escreva este teste');
   });
 
   it('clicar em "Inscrever" muda o cartão e a Store', async () => {
-    // TODO 5: responda a API falsa e confira a TELA
-    // Código esperado (escreva você mesmo, sem copiar e colar):
-    //   await responderApi();
-    //   const botao = cartoes()[0].querySelector('button') as HTMLButtonElement;
-    //   botao.click();
-    //   await fixture.whenStable();
-    //   const inscritos = TestBed.inject(Store).selectSignal(cursosFeature.selectInscritos);
-    //   expect(inscritos()).toEqual([1]);
-    //   expect(cartoes()[0].textContent).toContain('Inscrito');
     await responderApi();
     const botao = cartoes()[0].querySelector('button') as HTMLButtonElement;
+
     botao.click();
     await fixture.whenStable();
+
     const inscritos = TestBed.inject(Store).selectSignal(cursosFeature.selectInscritos);
     expect(inscritos()).toEqual([1]);
     expect(cartoes()[0].textContent).toContain('Inscrito');
-    // fail('TODO 5: escreva este teste');
   });
 
   it('a busca filtra os cartões e informa a quantidade', async () => {

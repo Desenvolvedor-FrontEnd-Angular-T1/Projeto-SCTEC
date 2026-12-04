@@ -23,13 +23,14 @@
     <a mat-button routerLink="/" routerLinkActive="ativo" [routerLinkActiveOptions]="{ exact: true }"><mat-icon>home</mat-icon> Início</a>
     <a mat-button routerLink="/cursos" routerLinkActive="ativo"><mat-icon>school</mat-icon> Cursos</a>
     <!-- Semana 7: o número vem da Store (selectTotalInscritos). matBadgeHidden esconde quando é zero. -->
-    <a mat-button routerLink="/inscricoes" routerLinkActive="ativo">
+    <!-- TODO 6 (parte A - MENU):
+      a) no link abaixo: [attr.aria-label]="'Inscrições: ' + totalInscritos()"
+      b) no <mat-icon>: apague aria-hidden="false" e [matBadgeDescription] -->
+    <a mat-button routerLink="/inscricoes" routerLinkActive="ativo" [attr.aria-label]="'Inscrições: ' + totalInscritos()">
       <mat-icon
-        aria-hidden="false"
-        [matBadge]="totalInscritos()"
+        [matBadge]="totalInscritos() "
         [matBadgeHidden]="totalInscritos() === 0"
         matBadgeColor="warn"
-        [matBadgeDescription]="totalInscritos() + ' inscrições'"
         >bookmark</mat-icon
       >
       Inscrições

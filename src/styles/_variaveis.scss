@@ -3,6 +3,7 @@
 
 // MAPA de cores (chave: valor). Vira variáveis CSS (--azul, --laranja...) no _tokens.scss.
 $cores: (
+  // TODO 5 (parte A - FOCO VISÍVEL): acrescente a cor  foco: #b45309,
   azul: #0b4f8a,
   azul-escuro: #083a66,
   azul-claro: #e6f0fa,
@@ -15,6 +16,7 @@ $cores: (
   erro: #c62828,
   ok: #2e7d32,
   ok-fundo: #e8f5e9,
+  foco: #b45309,
 );
 
 // BREAKPOINTS: larguras onde o layout muda (mobile-first: do menor para o maior).

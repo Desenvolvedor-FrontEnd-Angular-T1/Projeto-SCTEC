@@ -62,7 +62,8 @@
         <mat-hint>Digite o CEP e clique na lupa</mat-hint>
         <mat-error>O CEP precisa ter 8 números.</mat-error>
       </mat-form-field>
-      @if (erroCep()) { <p class="erro">{{ erroCep() }}</p> }
+      <!-- TODO 6 (parte B): no <p class="erro"> abaixo acrescente role="alert" -->
+      @if (erroCep()) { <p class="erro" role="alert">{{ erroCep() }} </p> }
 
       @if (endereco(); as e) {
         <div class="endereco">

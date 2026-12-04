@@ -24,23 +24,18 @@ describe('effect carregarCursos', () => {
   }
 
   it('responde com "carregarSucesso" quando a API funciona', async () => {
-    // TODO 4: configure o spy e compare a action devolvida
-    // Código esperado (escreva você mesmo, sem copiar e colar):
-    //   service.listar.and.returnValue(of(CURSOS_FALSOS));
-    //   const action = await executar();
-    //   expect(action).toEqual(CursosActions.carregarSucesso({ cursos: CURSOS_FALSOS }));
     service.listar.and.returnValue(of(CURSOS_FALSOS));
+
     const action = await executar();
+
     expect(action).toEqual(CursosActions.carregarSucesso({ cursos: CURSOS_FALSOS }));
-    // fail('TODO 4: escreva este teste');
   });
 
   it('responde com "carregarFalha" quando a API falha', async () => {
-    // TODO 4: configure o spy e compare a action devolvida
-    // Código esperado (escreva você mesmo, sem copiar e colar):
-      service.listar.and.returnValue(throwError(() => new Error('sem rede')));
-      const action = await executar();
-      expect(action).toEqual(CursosActions.carregarFalha({ erro: 'Não foi possível carregar os cursos.' }));
-    // fail('TODO 4: escreva este teste');
+    service.listar.and.returnValue(throwError(() => new Error('sem rede')));
+
+    const action = await executar();
+
+    expect(action).toEqual(CursosActions.carregarFalha({ erro: 'Não foi possível carregar os cursos.' }));
   });
 });

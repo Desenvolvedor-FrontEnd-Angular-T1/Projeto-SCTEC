@@ -23,24 +23,22 @@ describe('CursoService + HttpClient', () => {
   afterEach(() => http.verify());
 
   it('faz um GET e devolve os cursos', () => {
-    // TODO 1: use http.expectOne() e flush()
-    // Código esperado (escreva você mesmo, sem copiar e colar):
     let recebidos: Curso[] = [];
+
     service.listar().subscribe((cursos) => (recebidos = cursos));
     const pedido = http.expectOne('api/cursos.json');
     expect(pedido.request.method).toBe('GET');
     pedido.flush(CURSOS_FALSOS); // a "API" responde
+
     expect(recebidos).toEqual(CURSOS_FALSOS);
-    // fail('TODO 1: escreva este teste');
   });
 
   it('repassa o erro quando a API falha', () => {
-    // TODO 1: use http.expectOne() e flush()
-    // Código esperado (escreva você mesmo, sem copiar e colar):
     let status = 0;
+
     service.listar().subscribe({ error: (erro) => (status = erro.status) });
     http.expectOne('api/cursos.json').flush('erro', { status: 500, statusText: 'Server Error' });
+
     expect(status).toBe(500);
-    // fail('TODO 1: escreva este teste');
   });
 });

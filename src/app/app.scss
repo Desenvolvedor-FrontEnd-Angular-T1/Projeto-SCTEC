@@ -3,6 +3,18 @@
 
 :host { display: flex; flex-direction: column; min-height: 100vh; }
 
+// TODO 1 (parte C): o link fica fora da tela e aparece quando recebe o foco.
+  .pular {
+    position: absolute;
+    left: -999px;
+    background: var(--branco);
+    color: var(--azul-escuro);
+    padding: espaco(1) espaco(2);
+    font-weight: 700;
+    z-index: 10;
+    &:focus { left: espaco(1); top: espaco(1); }
+  }
+
 .pagina {
   flex: 1;
   width: 100%;

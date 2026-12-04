@@ -1,8 +1,13 @@
-<!-- app.html - o "esqueleto": cabeçalho, página da rota atual e rodapé. -->
-<app-header />
+<!-- app.html - o "esqueleto": cabeçalho, página da rota atual e rodapé. 
+TODO 1 (parte A - PULAR PARA O CONTEÚDO): coloque ANTES do <app-header />: -->
+<!-- e troque a tag <main class="pagina"> por: -->
 
-<main class="pagina">
+<a class="pular" href="#conteudo" (click)="irParaConteudo($event, conteudo)">Pular para o conteúdo</a>
+<app-header />
+  <h1>Rodrigo destaque da turma!</h1>
+<main id="conteudo" class="pagina" tabindex="-1" #conteudo>
   <router-outlet />
+
 </main>
 
 <app-footer />

@@ -5,26 +5,39 @@
     tag="Template-Driven"
   />
 
+  <!-- TODO 4 (ERROS DO FORMULÁRIO): em cada campo (nome, email, mensagem) acrescente, trocando "nome":
+      [attr.aria-invalid]="nome.invalid && (nome.touched || f.submitted)"
+      [attr.aria-describedby]="nome.invalid && (nome.touched || f.submitted) ? 'nome-erro' : null"
+    e coloque o id na mensagem de erro:  <small class="erro" id="nome-erro"> -->
   <form #f="ngForm" (ngSubmit)="enviar(f)" novalidate>
     <div class="campo">
       <label for="nome">Nome</label>
-      <input id="nome" name="nome" [(ngModel)]="contato.nome" #nome="ngModel" required minlength="3" />
-      @if (nome.invalid && (nome.touched || f.submitted)) {
-        <small class="erro">Informe seu nome (mínimo 3 letras).</small>
+      <input id="nome" name="nome" [(ngModel)]= "contato.nome" #nome="ngModel" required minlength="3"
+        [attr.aria-invalid]="nome.invalid && (nome.touched || f.submitted)"
+        [attr.aria-describedby]="nome.invalid && (nome.touched || f.submitted) ? 'nome-erro' : null"
+      />
+      @if (nome.invalid && (nome.touched || f.submitted))  {
+        <small class="erro" id="nome-erro">Informe seu nome (mínimo 3 letras).</small>
       }
     </div>
     <div class="campo">
       <label for="email">E-mail</label>
-      <input id="email" name="email" type="email" [(ngModel)]="contato.email" #email="ngModel" required email />
+      <input id="email" name="email" type="email" [(ngModel)]="contato.email" #email="ngModel" required email
+        [attr.aria-invalid]="email.invalid && (email.touched || f.submitted)"
+        [attr.aria-describedby]="email.invalid && (email.touched || f.submitted) ? 'email-erro' : null"
+      />
       @if (email.invalid && (email.touched || f.submitted)) {
-        <small class="erro">Informe um e-mail válido.</small>
+        <small class="erro" id="email-erro">Informe um e-mail válido.</small>
       }
     </div>
     <div class="campo">
       <label for="mensagem">Mensagem</label>
-      <textarea id="mensagem" name="mensagem" rows="4" [(ngModel)]="contato.mensagem" #mensagem="ngModel" required></textarea>
+      <textarea id="mensagem" name="mensagem" rows="4" [(ngModel)]="contato.mensagem" #mensagem="ngModel" required
+        [attr.aria-invalid]="mensagem.invalid && (mensagem.touched || f.submitted)"
+        [attr.aria-describedby]="mensagem.invalid && (mensagem.touched || f.submitted) ? 'mensagem-erro' : null"
+      ></textarea>
       @if (mensagem.invalid && (mensagem.touched || f.submitted)) {
-        <small class="erro">Escreva sua mensagem.</small>
+        <small class="erro" id="mensagem-erro">Escreva sua mensagem.</small>
       }
     </div>
     <div class="acoes"><button type="submit" class="btn">Enviar mensagem</button></div>
