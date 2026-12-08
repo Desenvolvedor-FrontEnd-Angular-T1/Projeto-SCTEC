@@ -11,10 +11,14 @@
   overflow: hidden;
   transition: transform 0.2s ease;
 
-  &:hover { transform: translateY(-4px); }
+  &:hover {
+    transform: translateY(-4px);
+  }
 
   // Semana 7: cartão de curso inscrito ganha borda verde
-  &.inscrito { outline: 3px solid var(--ok); }
+  &.inscrito {
+    outline: 3px solid var(--ok);
+  }
 
   img[mat-card-image] {
     width: 100%;
@@ -27,7 +31,11 @@
   mat-card-content {
     flex: 1;
 
-    p { color: var(--texto-suave); font-size: 14px; margin: 0; }
+    p {
+      color: var(--texto-suave);
+      font-size: 14px;
+      margin: 0;
+    }
   }
 
   mat-card-actions {
@@ -47,7 +55,11 @@
   font-weight: 500;
   color: var(--azul);
 
-  mat-icon { font-size: 20px; width: 20px; height: 20px; }
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
 }
 
 // Carregando / erro
@@ -59,9 +71,17 @@
   padding: espaco(5) espaco(2);
   color: var(--texto-suave);
 
-  &.erro { color: var(--erro); }
+  &.erro {
+    color: var(--erro);
+  }
 }
 
 // Semana 8: campo de busca
-.busca { width: 100%; max-width: 480px; }
-.resultado { color: var(--texto-suave); font-size: 14px; }
+.busca {
+  width: 100%;
+  max-width: 480px;
+}
+.resultado {
+  color: var(--texto-suave);
+  font-size: 14px;
+}

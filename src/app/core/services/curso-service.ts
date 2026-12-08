@@ -13,7 +13,7 @@ export class CursoService {
   private http = inject(HttpClient);
   // Arquivo servido pela pasta public/ (public/api/cursos.json). Funciona como uma API de verdade.
   // Aula 3: o endereço vem do environment.
-  private readonly url = environment.apiCursos; 
+  private readonly url = environment.apiCursos;
 
   listar(): Observable<Curso[]> {
     return this.http.get<Curso[]>(this.url);

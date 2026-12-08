@@ -66,7 +66,9 @@ describe('ListaCursos (integração)', () => {
     api.expectOne('api/cursos.json').flush('', { status: 500, statusText: 'Erro' });
     await fixture.whenStable();
 
-    expect(tela.querySelector('[role="alert"]')?.textContent).toContain('Não foi possível carregar');
+    expect(tela.querySelector('[role="alert"]')?.textContent).toContain(
+      'Não foi possível carregar',
+    );
   });
 
   it('clicar em "Inscrever" muda o cartão e a Store', async () => {

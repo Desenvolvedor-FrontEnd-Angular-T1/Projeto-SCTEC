@@ -25,11 +25,21 @@
   gap: 12px;
   line-height: 1.3;
 
-  strong { display: block; font-size: 18px; }
-  small { display: none; color: #cfe2f5; font-size: 12px; font-weight: 400; }
+  strong {
+    display: block;
+    font-size: 18px;
+  }
+  small {
+    display: none;
+    color: #cfe2f5;
+    font-size: 12px;
+    font-weight: 400;
+  }
 
   @include a-partir-de(sm) {
-    small { display: block; }
+    small {
+      display: block;
+    }
   }
 }
 
@@ -62,7 +72,9 @@ nav {
   gap: 4px;
   padding-bottom: espaco(1);
 
-  &.aberto { display: flex; }
+  &.aberto {
+    display: flex;
+  }
 
   a {
     color: #dce9f7;
@@ -99,4 +111,7 @@ nav {
   }
 }
 
-nav button { color: #dce9f7; justify-content: flex-start; }
+nav button {
+  color: #dce9f7;
+  justify-content: flex-start;
+}

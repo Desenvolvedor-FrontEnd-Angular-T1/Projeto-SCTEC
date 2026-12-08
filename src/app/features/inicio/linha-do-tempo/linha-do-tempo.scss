@@ -11,10 +11,20 @@
   margin: 0;
   border-top: 4px solid var(--borda);
 
-  &.atual { border-top-color: var(--laranja); }
+  &.atual {
+    border-top-color: var(--laranja);
+  }
 
-  h3 { margin-top: 6px; font-size: 17px; }
-  ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--texto-suave); }
+  h3 {
+    margin-top: 6px;
+    font-size: 17px;
+  }
+  ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+    color: var(--texto-suave);
+  }
 }
 
 .numero {

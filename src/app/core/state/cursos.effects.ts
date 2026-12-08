@@ -19,7 +19,9 @@ export const carregarCursos = createEffect(
         // 2) chama a API (exhaustMap ignora novos pedidos enquanto o atual não termina)
         cursoService.listar().pipe(
           map((cursos) => CursosActions.carregarSucesso({ cursos })), // 3a) deu certo
-          catchError(() => of(CursosActions.carregarFalha({ erro: 'Não foi possível carregar os cursos.' }))), // 3b) deu errado
+          catchError(() =>
+            of(CursosActions.carregarFalha({ erro: 'Não foi possível carregar os cursos.' })),
+          ), // 3b) deu errado
         ),
       ),
     ),
@@ -31,7 +33,11 @@ export const avisarInscricao = createEffect(
   (actions$ = inject(Actions), snackBar = inject(MatSnackBar)) =>
     actions$.pipe(
       ofType(CursosActions.inscrever),
-      tap(() => snackBar.open('Inscrição realizada! Veja em "Inscrições".', 'OK', { duration: DURACAO_AVISO_MS.CURTO })),
+      tap(() =>
+        snackBar.open('Inscrição realizada! Veja em "Inscrições".', 'OK', {
+          duration: DURACAO_AVISO_MS.CURTO,
+        }),
+      ),
     ),
   { functional: true, dispatch: false },
 );

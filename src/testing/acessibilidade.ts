@@ -6,7 +6,10 @@ import axe from 'axe-core';
 export async function verificarAcessibilidade(elemento: Element): Promise<void> {
   const resultado = await axe.run(elemento, {
     // WCAG 2.x níveis A e AA + boas práticas
-    runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] },
+    runOnly: {
+      type: 'tag',
+      values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'],
+    },
     // "region" só faz sentido na página inteira, não num componente isolado
     rules: {
       region: { enabled: false },
@@ -18,8 +21,11 @@ export async function verificarAcessibilidade(elemento: Element): Promise<void> 
 
   // transforma o relatório em frases curtas, fáceis de ler no terminal
   const problemas = resultado.violations.map(
-    (v) => `[${v.impact}] ${v.id}: ${v.help} -> ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`,
+    (v) =>
+      `[${v.impact}] ${v.id}: ${v.help} -> ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`,
   );
 
-  expect(problemas).withContext(`\n${problemas.join('\n')}\n`).toEqual([]);
+  expect(problemas)
+    .withContext(`\n${problemas.join('\n')}\n`)
+    .toEqual([]);
 }

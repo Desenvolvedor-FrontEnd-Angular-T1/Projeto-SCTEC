@@ -29,7 +29,9 @@ export const routes: Routes = [
     path: 'inscricoes',
     canActivate: [authGuard], // Aula 2: só quem está LOGADO
     loadComponent: () =>
-      import('@features/inscricoes/minhas-inscricoes/minhas-inscricoes').then((m) => m.MinhasInscricoes),
+      import('@features/inscricoes/minhas-inscricoes/minhas-inscricoes').then(
+        (m) => m.MinhasInscricoes,
+      ),
     title: 'Minhas inscrições | Projeto SCTEC',
   },
   // Semana 7 · Aula 2: autenticação e autorização
@@ -40,13 +42,15 @@ export const routes: Routes = [
   },
   {
     path: 'acesso-negado',
-    loadComponent: () => import('@features/auth/acesso-negado/acesso-negado').then((m) => m.AcessoNegado),
+    loadComponent: () =>
+      import('@features/auth/acesso-negado/acesso-negado').then((m) => m.AcessoNegado),
     title: 'Acesso negado | Projeto SCTEC',
   },
   {
     path: 'admin',
     canMatch: [perfilGuard('admin')], // só o perfil admin: os outros nem baixam o código
-    loadComponent: () => import('@features/admin/painel-admin/painel-admin').then((m) => m.PainelAdmin),
+    loadComponent: () =>
+      import('@features/admin/painel-admin/painel-admin').then((m) => m.PainelAdmin),
     title: 'Admin | Projeto SCTEC',
   },
   // A URL antiga (Semana 5) continua funcionando:

@@ -57,7 +57,9 @@ export class Login {
     this.auth.login(this.form.getRawValue()).subscribe({
       next: (usuario) => {
         this.carregando.set(false);
-        this.snackBar.open(`Bem-vindo(a), ${usuario.nome}!`, 'OK', { duration: DURACAO_AVISO_MS.CURTO });
+        this.snackBar.open(`Bem-vindo(a), ${usuario.nome}!`, 'OK', {
+          duration: DURACAO_AVISO_MS.CURTO,
+        });
         // Volta para a página que a pessoa tentou abrir (o guard guardou em ?returnUrl=)
         const destino = this.route.snapshot.queryParamMap.get('returnUrl') ?? '/inscricoes';
         this.router.navigateByUrl(destino);

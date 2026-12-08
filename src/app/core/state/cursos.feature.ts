@@ -29,18 +29,27 @@ export const cursosFeature = createFeature({
   reducer: createReducer(
     estadoInicial,
     on(CursosActions.carregar, (state) => ({ ...state, carregando: true, erro: null })),
-    on(CursosActions.carregarSucesso, (state, { cursos }) => ({ ...state, lista: cursos, carregando: false })),
+    on(CursosActions.carregarSucesso, (state, { cursos }) => ({
+      ...state,
+      lista: cursos,
+      carregando: false,
+    })),
     on(CursosActions.carregarFalha, (state, { erro }) => ({ ...state, carregando: false, erro })),
 
     on(CursosActions.inscrever, (state, { cursoId }) =>
-      state.inscritos.includes(cursoId) ? state : { ...state, inscritos: [...state.inscritos, cursoId] },
+      state.inscritos.includes(cursoId)
+        ? state
+        : { ...state, inscritos: [...state.inscritos, cursoId] },
     ),
     on(CursosActions.cancelarInscricao, (state, { cursoId }) => ({
       ...state,
       inscritos: state.inscritos.filter((id) => id !== cursoId),
     })),
     // Aula 2: curso novo entra no FINAL de uma NOVA lista (imutável)
-    on(CursosActions.adicionarCurso, (state, { curso }) => ({ ...state, lista: [...state.lista, curso] })),
+    on(CursosActions.adicionarCurso, (state, { curso }) => ({
+      ...state,
+      lista: [...state.lista, curso],
+    })),
   ),
 
   // 4) SELECTORS EXTRAS: dados DERIVADOS (calculados a partir do estado, não guardados).

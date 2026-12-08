@@ -5,4 +5,4 @@ export const environment = {
   nome: 'desenvolvimento',
   apiAuth: 'https://dummyjson.com/auth',
   apiCursos: 'api/cursos.json',
-}
+};

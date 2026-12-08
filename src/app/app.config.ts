@@ -32,7 +32,6 @@ export const appConfig: ApplicationConfig = {
     provideState(cursosFeature),
     provideEffects(cursosEffects),
     // Redux DevTools (extensão do Chrome): histórico de actions e "viagem no tempo"
-    provideStoreDevtools({ maxAge: 25, logOnly: environment.production } 
-    ),
+    provideStoreDevtools({ maxAge: 25, logOnly: environment.production }),
   ],
 };

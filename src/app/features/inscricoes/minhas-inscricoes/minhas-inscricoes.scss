@@ -7,8 +7,16 @@
   margin-bottom: espaco(2);
   text-align: center;
 
-  .numero { display: block; font-size: 32px; font-weight: 700; color: var(--azul); }
-  .rotulo { color: var(--texto-suave); font-size: 14px; }
+  .numero {
+    display: block;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--azul);
+  }
+  .rotulo {
+    color: var(--texto-suave);
+    font-size: 14px;
+  }
 }
 
 .inscricoes {
@@ -34,16 +42,29 @@
     border-radius: 8px;
   }
 
-  .info { display: flex; flex-direction: column; gap: 4px; }
-  small { color: var(--texto-suave); }
+  .info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  small {
+    color: var(--texto-suave);
+  }
 
-  button { grid-column: 1 / -1; justify-self: end; }
+  button {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
 
   @include a-partir-de(md) {
     grid-template-columns: 120px 1fr auto;
 
-    img { width: 120px; }
-    button { grid-column: auto; }
+    img {
+      width: 120px;
+    }
+    button {
+      grid-column: auto;
+    }
   }
 }
 
@@ -55,6 +76,12 @@
   padding: espaco(5) espaco(2);
   color: var(--texto-suave);
 
-  mat-icon { font-size: 48px; width: 48px; height: 48px; }
-  a { text-decoration: none; }
+  mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+  }
+  a {
+    text-decoration: none;
+  }
 }

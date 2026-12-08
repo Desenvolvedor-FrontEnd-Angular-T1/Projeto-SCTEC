@@ -7,8 +7,19 @@
   text-align: center;
   gap: 8px;
 
-  .icone { font-size: 56px; width: 56px; height: 56px; color: var(--erro); }
-  h2 { margin: 0; }
-  p { color: var(--texto-suave); }
-  a { text-decoration: none; }
+  .icone {
+    font-size: 56px;
+    width: 56px;
+    height: 56px;
+    color: var(--erro);
+  }
+  h2 {
+    margin: 0;
+  }
+  p {
+    color: var(--texto-suave);
+  }
+  a {
+    text-decoration: none;
+  }
 }

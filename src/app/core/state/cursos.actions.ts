@@ -11,12 +11,12 @@ export const CursosActions = createActionGroup({
   source: 'Cursos', // aparece no Redux DevTools como [Cursos] ...
   events: {
     // Fluxo ASSÍNCRONO (passa pelo effect): pedir -> deu certo | deu errado
-    'Carregar': emptyProps(),
+    Carregar: emptyProps(),
     'Carregar Sucesso': props<{ cursos: Curso[] }>(),
     'Carregar Falha': props<{ erro: string }>(),
 
     // Fluxo SÍNCRONO (só o reducer)
-    'Inscrever': props<{ cursoId: number }>(),
+    Inscrever: props<{ cursoId: number }>(),
     'Cancelar Inscricao': props<{ cursoId: number }>(),
 
     // Aula 2: só o ADMIN dispara (painel protegido por perfilGuard)

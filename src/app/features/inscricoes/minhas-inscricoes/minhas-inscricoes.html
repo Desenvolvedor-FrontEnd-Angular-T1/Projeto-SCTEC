@@ -24,7 +24,12 @@
           <strong>{{ curso.nome }}</strong>
           <small>{{ curso.area }} · {{ curso.nivel }} · {{ curso.cargaHoraria }} h</small>
         </div>
-        <button mat-stroked-button type="button" (click)="cancelar(curso.id)" [attr.aria-label]="'Cancelar inscrição em ' + curso.nome">
+        <button
+          mat-stroked-button
+          type="button"
+          (click)="cancelar(curso.id)"
+          [attr.aria-label]="'Cancelar inscrição em ' + curso.nome"
+        >
           <mat-icon>close</mat-icon> Cancelar
         </button>
       </li>

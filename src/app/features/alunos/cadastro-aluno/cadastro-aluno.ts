@@ -82,7 +82,8 @@ export class CadastroAluno {
     this.carregando.set(true);
     this.cepService.buscar(cep).subscribe({
       next: (resposta) => this.mostrarResposta(resposta),
-      error: () => this.mostrarFalhaDoCep('Não foi possível consultar o CEP. Verifique a internet.'),
+      error: () =>
+        this.mostrarFalhaDoCep('Não foi possível consultar o CEP. Verifique a internet.'),
     });
   }
 

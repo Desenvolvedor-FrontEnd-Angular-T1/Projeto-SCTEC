@@ -1,7 +1,11 @@
 @use 'mixins' as *;
 
-.hero .acoes a { text-decoration: none; }
-.secao { margin: espaco(1) 0 espaco(2); }
+.hero .acoes a {
+  text-decoration: none;
+}
+.secao {
+  margin: espaco(1) 0 espaco(2);
+}
 
 // Semana 7 · Aula 3: "esqueleto" (placeholder) do @defer: caixas cinzas no lugar dos cartões
 .esqueleto {
@@ -25,10 +29,16 @@
 }
 
 @keyframes brilho {
-  from { background-position: 200% 0; }
-  to { background-position: -200% 0; }
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .esqueleto div { animation: none; }
+  .esqueleto div {
+    animation: none;
+  }
 }

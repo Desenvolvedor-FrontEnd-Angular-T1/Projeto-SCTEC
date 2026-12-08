@@ -5,9 +5,19 @@
 />
 
 <div class="numeros">
-  <div class="card"><span class="valor">{{ cursos().length }}</span><span class="rotulo">cursos no catálogo</span></div>
-  <div class="card"><span class="valor">{{ totalInscritos() }}</span><span class="rotulo">inscrições nesta sessão</span></div>
-  <div class="card"><span class="valor">{{ auth.usuario()?.nome }}</span><span class="rotulo">administrador logado</span></div>
+  <div class="card">
+    <span class="valor">{{ cursos().length }}</span><span class="rotulo">cursos no catálogo</span>
+  </div>
+  <div class="card">
+    <span class="valor">{{ totalInscritos() }}</span><span class="rotulo"
+      >inscrições nesta sessão</span
+    >
+  </div>
+  <div class="card">
+    <span class="valor">{{ auth.usuario()?.nome }}</span><span class="rotulo"
+      >administrador logado</span
+    >
+  </div>
 </div>
 
 <section class="card">

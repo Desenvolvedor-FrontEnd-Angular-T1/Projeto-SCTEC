@@ -9,8 +9,8 @@ import { Component, input } from '@angular/core';
   styleUrl: './page-header.scss',
 })
 export class PageHeader {
-  principal = input(true);              // true = título principal (<h1>)
-  titulo = input.required<string>();    // obrigatório
-  subtitulo = input('');                // opcional
-  tag = input('');                      // opcional: etiqueta no canto
+  principal = input(true); // true = título principal (<h1>)
+  titulo = input.required<string>(); // obrigatório
+  subtitulo = input(''); // opcional
+  tag = input(''); // opcional: etiqueta no canto
 }

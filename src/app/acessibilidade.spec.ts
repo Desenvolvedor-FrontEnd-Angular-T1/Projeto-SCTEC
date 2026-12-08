@@ -35,7 +35,9 @@ describe('Acessibilidade', () => {
     }).compileComponents();
   });
 
-  async function abrir<T>(componente: Type<T>): Promise<{ fixture: ComponentFixture<T>; tela: HTMLElement }> {
+  async function abrir<T>(
+    componente: Type<T>,
+  ): Promise<{ fixture: ComponentFixture<T>; tela: HTMLElement }> {
     const fixture = TestBed.createComponent(componente);
     await fixture.whenStable();
     return { fixture, tela: fixture.nativeElement as HTMLElement };
@@ -147,10 +149,13 @@ describe('Acessibilidade', () => {
 // Fórmula de contraste da WCAG. Recebe cores no formato "rgb(r, g, b)".
 function contraste(frente: string, fundo: string): number {
   const luminancia = (cor: string): number => {
-    const [r, g, b] = cor.match(/\d+/g)!.slice(0, 3).map((valor) => {
-      const canal = Number(valor) / 255;
-      return canal <= 0.03928 ? canal / 12.92 : ((canal + 0.055) / 1.055) ** 2.4;
-    });
+    const [r, g, b] = cor
+      .match(/\d+/g)!
+      .slice(0, 3)
+      .map((valor) => {
+        const canal = Number(valor) / 255;
+        return canal <= 0.03928 ? canal / 12.92 : ((canal + 0.055) / 1.055) ** 2.4;
+      });
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;
   };
   const [claro, escuro] = [luminancia(frente), luminancia(fundo)].sort((a, b) => b - a);

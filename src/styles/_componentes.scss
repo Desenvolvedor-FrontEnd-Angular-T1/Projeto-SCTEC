@@ -9,7 +9,9 @@
   margin-bottom: espaco(2.5);
 }
 
-.subtitulo { color: var(--texto-suave); }
+.subtitulo {
+  color: var(--texto-suave);
+}
 
 .tag {
   display: inline-block;
@@ -28,7 +30,10 @@
   gap: 4px;
   margin-bottom: 14px;
 
-  label { font-weight: 600; font-size: 14px; }
+  label {
+    font-weight: 600;
+    font-size: 14px;
+  }
 }
 
 input,
@@ -42,15 +47,28 @@ textarea {
   background: var(--branco);
   color: var(--texto);
 
-  &:focus { outline: 3px solid var(--azul-claro); border-color: var(--azul); }
+  &:focus {
+    outline: 3px solid var(--azul-claro);
+    border-color: var(--azul);
+  }
   // classes que o próprio Angular coloca nos campos (Semana 5)
-  &.ng-invalid.ng-touched { border-color: var(--erro); }
+  &.ng-invalid.ng-touched {
+    border-color: var(--erro);
+  }
 }
 
-.erro { color: var(--erro); font-size: 13px; }
+.erro {
+  color: var(--erro);
+  font-size: 13px;
+}
 
 // ---------- Botões ----------
-.acoes { display: flex; gap: 10px; flex-wrap: wrap; margin-top: espaco(1); }
+.acoes {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: espaco(1);
+}
 
 .btn {
   font: inherit;
@@ -65,18 +83,36 @@ textarea {
   display: inline-block;
 
   // color.scale: escurece 25% a cor do mapa (calculado na COMPILAÇÃO)
-  &:hover { background: color.scale(map.get($cores, azul), $lightness: -25%); }
-  &:disabled { opacity: 0.6; cursor: not-allowed; }
+  &:hover {
+    background: color.scale(map.get($cores, azul), $lightness: -25%);
+  }
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
 
   // .btn-secundario é um "modificador" do .btn
   &-secundario {
     background: transparent;
     color: var(--azul);
 
-    &:hover { background: var(--azul-claro); }
+    &:hover {
+      background: var(--azul-claro);
+    }
   }
 }
 
 // ---------- Mensagens ----------
-.ok { background: var(--ok-fundo); color: var(--ok); border-left: 4px solid var(--ok); padding: 12px 16px; border-radius: 8px; }
-.aviso { background: #fff6e6; border-left: 4px solid var(--laranja); padding: 12px 16px; border-radius: 8px; }
+.ok {
+  background: var(--ok-fundo);
+  color: var(--ok);
+  border-left: 4px solid var(--ok);
+  padding: 12px 16px;
+  border-radius: 8px;
+}
+.aviso {
+  background: #fff6e6;
+  border-left: 4px solid var(--laranja);
+  padding: 12px 16px;
+  border-radius: 8px;
+}

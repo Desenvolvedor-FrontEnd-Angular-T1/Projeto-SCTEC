@@ -4,6 +4,14 @@
   margin-inline: auto;
 }
 
-textarea { resize: vertical; }
-.estado { margin-top: 12px; font-size: 13px; color: var(--texto-suave); }
-.ok { margin-top: 16px; }
+textarea {
+  resize: vertical;
+}
+.estado {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+.ok {
+  margin-top: 16px;
+}

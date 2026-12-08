@@ -51,18 +51,20 @@ export class AuthService {
   }
 
   login(credenciais: Credenciais): Observable<Usuario> {
-    return this.http.post<RespostaLogin>(`${API_AUTH}/login`, { ...credenciais, expiresInMins: 60 }).pipe(
-      tap((resposta) => this._token.set(resposta.accessToken)), // 1) guarda o token
-      switchMap(() => this.http.get<UsuarioApi>(`${API_AUTH}/me`)), // 2) pede o usuário (com o token)
-      map(paraUsuario), // converte para o NOSSO formato (sem senha)
-      tap({
-        next: (usuario) => {
-          this._usuario.set(usuario);
-          this.salvarSessao(); // 3) persiste
-        },
-        error: () => this.limparSessao(), // deu erro no meio do caminho: não deixa token "órfão"
-      }),
-    );
+    return this.http
+      .post<RespostaLogin>(`${API_AUTH}/login`, { ...credenciais, expiresInMins: 60 })
+      .pipe(
+        tap((resposta) => this._token.set(resposta.accessToken)), // 1) guarda o token
+        switchMap(() => this.http.get<UsuarioApi>(`${API_AUTH}/me`)), // 2) pede o usuário (com o token)
+        map(paraUsuario), // converte para o NOSSO formato (sem senha)
+        tap({
+          next: (usuario) => {
+            this._usuario.set(usuario);
+            this.salvarSessao(); // 3) persiste
+          },
+          error: () => this.limparSessao(), // deu erro no meio do caminho: não deixa token "órfão"
+        }),
+      );
   }
 
   logout(): void {

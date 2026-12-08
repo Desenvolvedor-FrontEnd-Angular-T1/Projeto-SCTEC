@@ -20,9 +20,12 @@ $cores: (
 
 // BREAKPOINTS: larguras onde o layout muda (mobile-first: do menor para o maior).
 $breakpoints: (
-  sm: 576px,  // celular deitado
-  md: 768px,  // tablet
-  lg: 1024px, // notebook
+  sm: 576px,
+  // celular deitado
+  md: 768px,
+  // tablet
+  lg: 1024px,
+  // notebook
   xl: 1280px, // desktop
 );
 

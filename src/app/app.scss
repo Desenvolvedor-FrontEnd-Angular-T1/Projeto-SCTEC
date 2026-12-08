@@ -1,19 +1,26 @@
 // app.scss - estrutura geral. max-width: o conteúdo nunca passa de 1120px, mesmo num monitor enorme.
 @use 'mixins' as *;
 
-:host { display: flex; flex-direction: column; min-height: 100vh; }
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
 
 // Classe criada para que o link fique fora da tela e apareça quando receber o foco.
-  .pular {
-    position: absolute;
-    left: -999px;
-    background: var(--branco);
-    color: var(--azul-escuro);
-    padding: espaco(1) espaco(2);
-    font-weight: 700;
-    z-index: 10;
-    &:focus { left: espaco(1); top: espaco(1); }
+.pular {
+  position: absolute;
+  left: -999px;
+  background: var(--branco);
+  color: var(--azul-escuro);
+  padding: espaco(1) espaco(2);
+  font-weight: 700;
+  z-index: 10;
+  &:focus {
+    left: espaco(1);
+    top: espaco(1);
   }
+}
 
 .pagina {
   flex: 1;

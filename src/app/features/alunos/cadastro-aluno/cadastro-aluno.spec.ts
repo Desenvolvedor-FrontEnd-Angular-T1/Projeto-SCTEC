@@ -17,7 +17,12 @@ describe('CadastroAluno · busca de CEP', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [CadastroAluno],
-      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting(), provideNgxMask()],
+      providers: [
+        provideRouter([]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideNgxMask(),
+      ],
     }).compileComponents();
 
     pagina = TestBed.createComponent(CadastroAluno).componentInstance;

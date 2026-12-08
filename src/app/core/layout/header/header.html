@@ -19,24 +19,48 @@
     <mat-icon>{{ menuAberto() ? 'close' : 'menu' }}</mat-icon>
   </button>
 
-  <nav id="menu-principal" aria-label="Menu principal" [class.aberto]="menuAberto()" (click)="fecharMenu()">
-    <a mat-button routerLink="/" routerLinkActive="ativo" [routerLinkActiveOptions]="{ exact: true }"><mat-icon>home</mat-icon> Início</a>
-    <a mat-button routerLink="/cursos" routerLinkActive="ativo"><mat-icon>school</mat-icon> Cursos</a>
-    <a mat-button routerLink="/inscricoes" routerLinkActive="ativo" [attr.aria-label]="'Inscrições: ' + totalInscritos()">
+  <nav
+    id="menu-principal"
+    aria-label="Menu principal"
+    [class.aberto]="menuAberto()"
+    (click)="fecharMenu()"
+  >
+    <a
+      mat-button
+      routerLink="/"
+      routerLinkActive="ativo"
+      [routerLinkActiveOptions]="{ exact: true }"
+      ><mat-icon>home</mat-icon> Início</a
+    >
+    <a mat-button routerLink="/cursos" routerLinkActive="ativo"
+      ><mat-icon>school</mat-icon> Cursos</a
+    >
+    <a
+      mat-button
+      routerLink="/inscricoes"
+      routerLinkActive="ativo"
+      [attr.aria-label]="'Inscrições: ' + totalInscritos()"
+    >
       <mat-icon
-        [matBadge]="totalInscritos() "
+        [matBadge]="totalInscritos()"
         [matBadgeHidden]="totalInscritos() === 0"
         matBadgeColor="warn"
         >bookmark</mat-icon
       >
       Inscrições
     </a>
-    <a mat-button routerLink="/alunos/cadastro" routerLinkActive="ativo"><mat-icon>person_add</mat-icon> Cadastro</a>
-    <a mat-button routerLink="/contato" routerLinkActive="ativo"><mat-icon>mail</mat-icon> Contato</a>
+    <a mat-button routerLink="/alunos/cadastro" routerLinkActive="ativo"
+      ><mat-icon>person_add</mat-icon> Cadastro</a
+    >
+    <a mat-button routerLink="/contato" routerLinkActive="ativo"
+      ><mat-icon>mail</mat-icon> Contato</a
+    >
 
     <!-- Aula 2: AUTORIZAÇÃO na interface. Esconder o link é conforto; quem protege de verdade é o guard. -->
     @if (auth.ehAdmin()) {
-      <a mat-button routerLink="/admin" routerLinkActive="ativo"><mat-icon>admin_panel_settings</mat-icon> Admin</a>
+      <a mat-button routerLink="/admin" routerLinkActive="ativo"
+        ><mat-icon>admin_panel_settings</mat-icon> Admin</a
+      >
     }
 
     <!-- Aula 2: AUTENTICAÇÃO na interface -->
@@ -47,7 +71,9 @@
       </span>
       <button mat-button type="button" (click)="sair()"><mat-icon>logout</mat-icon> Sair</button>
     } @else {
-      <a mat-button routerLink="/login" routerLinkActive="ativo"><mat-icon>login</mat-icon> Entrar</a>
+      <a mat-button routerLink="/login" routerLinkActive="ativo"
+        ><mat-icon>login</mat-icon> Entrar</a
+      >
     }
   </nav>
 </mat-toolbar>

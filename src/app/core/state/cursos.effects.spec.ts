@@ -36,6 +36,8 @@ describe('effect carregarCursos', () => {
 
     const action = await executar();
 
-    expect(action).toEqual(CursosActions.carregarFalha({ erro: 'Não foi possível carregar os cursos.' }));
+    expect(action).toEqual(
+      CursosActions.carregarFalha({ erro: 'Não foi possível carregar os cursos.' }),
+    );
   });
 });

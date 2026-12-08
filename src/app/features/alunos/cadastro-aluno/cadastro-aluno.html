@@ -27,7 +27,13 @@
         <mat-form-field appearance="outline">
           <mat-label>Telefone</mat-label>
           <!-- ngx-mask: "||" separa duas máscaras (fixo com 10 números ou celular com 11) -->
-          <input matInput formControlName="telefone" mask="(00) 0000-0000||(00) 00000-0000" inputmode="numeric" placeholder="(48) 99999-8888" />
+          <input
+            matInput
+            formControlName="telefone"
+            mask="(00) 0000-0000||(00) 00000-0000"
+            inputmode="numeric"
+            placeholder="(48) 99999-8888"
+          />
           <mat-icon matPrefix>call</mat-icon>
           <mat-error>Use DDD + telefone (10 ou 11 números).</mat-error>
         </mat-form-field>
@@ -46,7 +52,13 @@
 
       <mat-form-field appearance="outline" class="campo-cep">
         <mat-label>CEP</mat-label>
-        <input matInput formControlName="cep" mask="00000-000" inputmode="numeric" placeholder="88010-000" />
+        <input
+          matInput
+          formControlName="cep"
+          mask="00000-000"
+          inputmode="numeric"
+          placeholder="88010-000"
+        />
         <!-- botão DENTRO do campo, no final (matSuffix) -->
         <button
           mat-icon-button
@@ -62,12 +74,17 @@
         <mat-hint>Digite o CEP e clique na lupa</mat-hint>
         <mat-error>O CEP precisa ter 8 números.</mat-error>
       </mat-form-field>
-      @if (erroCep()) { <p class="erro" role="alert">{{ erroCep() }} </p> }
+      @if (erroCep()) {
+        <p class="erro" role="alert">{{ erroCep() }}</p>
+      }
 
       @if (endereco(); as encontrado) {
         <div class="endereco">
           <strong>Endereço encontrado</strong>
-          <span>{{ encontrado.logradouro || 'Logradouro não informado' }} - {{ encontrado.bairro }}</span>
+          <span
+            >{{ encontrado.logradouro || 'Logradouro não informado' }} -
+            {{ encontrado.bairro }}</span
+          >
           <span>{{ encontrado.localidade }} / {{ encontrado.uf }} · CEP {{ encontrado.cep }}</span>
         </div>
       }
