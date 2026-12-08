@@ -41,6 +41,16 @@ export class LinhaDoTempo {
       semana: 'Semana 7 · Aula 3',
       titulo: 'Desempenho e deploy',
       itens: ['@defer e NgOptimizedImage', 'computed() e preloading', 'Environments (dev × produção)', 'Site publicado na internet'],
+    },
+    {
+      semana: 'Semana 8',
+      titulo: 'Testes automatizados',
+      itens: ['Testes unitários com TDD', 'Testes de integração', 'Testes de acessibilidade'],
+    },
+    {
+      semana: 'Semana 9',
+      titulo: 'Código limpo',
+      itens: ['Nomes claros e funções pequenas', 'Comentários, formatação e testabilidade', 'Sem duplicação e erros tratados'],
       atual: true,
     },
   ];

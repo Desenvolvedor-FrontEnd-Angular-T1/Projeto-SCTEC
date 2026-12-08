@@ -9,7 +9,7 @@
       [attr.aria-invalid]="nome.invalid && (nome.touched || f.submitted)"
       [attr.aria-describedby]="nome.invalid && (nome.touched || f.submitted) ? 'nome-erro' : null"
     e coloque o id na mensagem de erro:  <small class="erro" id="nome-erro"> -->
-  <form #f="ngForm" (ngSubmit)="enviar(f)" novalidate>
+  <form #f="ngForm" (ngSubmit)="enviarMensagem(f)" novalidate>
     <div class="campo">
       <label for="nome">Nome</label>
       <input id="nome" name="nome" [(ngModel)]= "contato.nome" #nome="ngModel" required minlength="3"

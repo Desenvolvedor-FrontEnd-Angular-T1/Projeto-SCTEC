@@ -1,13 +1,15 @@
-# Comandos da Semana 8
+# Comandos da Semana 9
 
 ```bash
 git add .
 git commit -m "..."
-npm install -D karma karma-chrome-launcher karma-jasmine karma-jasmine-html-reporter karma-coverage jasmine-core@~5 @types/jasmine@~5 axe-core   # só na Aula 1
-ng test                                              # observa e re-executa
-ng test --watch=false --browsers=ChromeHeadless      # uma vez, sem janela
-npm run test:ci                                      # Aula 3 (cria o script antes)
+ng test                  # observa e re-executa
+npm run test:ci          # uma vez, sem janela, com cobertura
+npm run format           # a partir da Aula 2 (TODO S9.2)
+npm run format:check
 ng serve -o
 ng build
 git push
 ```
+
+Nesta semana não há pacote novo para instalar.

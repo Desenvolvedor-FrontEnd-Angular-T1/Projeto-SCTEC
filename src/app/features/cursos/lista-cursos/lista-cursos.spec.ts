@@ -81,6 +81,15 @@ describe('ListaCursos (integração)', () => {
     expect(cartoes()[0].textContent).toContain('Inscrito');
   });
 
+  it('estaInscrito() responde "sim" só para o curso inscrito', async () => {
+    await responderApi();
+
+    fixture.componentInstance.inscrever(1);
+
+    expect(fixture.componentInstance.estaInscrito(1)).toBeTrue();
+    expect(fixture.componentInstance.estaInscrito(2)).toBeFalse();
+  });
+
   it('a busca filtra os cartões e informa a quantidade', async () => {
     await responderApi();
 

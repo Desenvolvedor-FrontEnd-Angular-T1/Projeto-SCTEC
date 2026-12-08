@@ -4,6 +4,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, Validators } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { DURACAO_AVISO_MS } from '@shared/constantes/duracao-aviso';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '@core/auth/auth-service';
 import { SharedModule } from '@shared';
@@ -57,7 +58,7 @@ export class Login {
     this.auth.login(this.form.getRawValue()).subscribe({
       next: (usuario) => {
         this.carregando.set(false);
-        this.snackBar.open(`Bem-vindo(a), ${usuario.nome}!`, 'OK', { duration: 3000 });
+        this.snackBar.open(`Bem-vindo(a), ${usuario.nome}!`, 'OK', { duration: DURACAO_AVISO_MS.CURTO });
         // Volta para a página que a pessoa tentou abrir (o guard guardou em ?returnUrl=)
         const destino = this.route.snapshot.queryParamMap.get('returnUrl') ?? '/inscricoes';
         this.router.navigateByUrl(destino);

@@ -8,6 +8,7 @@ import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { catchError, exhaustMap, map, of, tap } from 'rxjs';
 import { CursoService } from '@core/services/curso-service';
 import { CursosActions } from './cursos.actions';
+import { DURACAO_AVISO_MS } from '@shared/constantes/duracao-aviso';
 
 // Effect que DESPACHA outra action (o caso mais comum)
 export const carregarCursos = createEffect(
@@ -30,7 +31,7 @@ export const avisarInscricao = createEffect(
   (actions$ = inject(Actions), snackBar = inject(MatSnackBar)) =>
     actions$.pipe(
       ofType(CursosActions.inscrever),
-      tap(() => snackBar.open('Inscrição realizada! Veja em "Inscrições".', 'OK', { duration: 3000 })),
+      tap(() => snackBar.open('Inscrição realizada! Veja em "Inscrições".', 'OK', { duration: DURACAO_AVISO_MS.CURTO })),
     ),
   { functional: true, dispatch: false },
 );

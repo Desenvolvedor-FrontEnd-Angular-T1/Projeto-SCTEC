@@ -1,14 +1,14 @@
 <app-page-header
   titulo="Minhas inscrições"
   subtitulo="Os mesmos dados da página Cursos, lidos da mesma Store por selectors."
-  tag="{{ total() }} {{ total() === 1 ? 'curso' : 'cursos' }}"
+  tag="{{ totalEmTexto() }}"
 />
 
 @if (cursos().length > 0) {
   <div class="resumo card">
     <div>
       <span class="numero">{{ total() }}</span>
-      <span class="rotulo">cursos</span>
+      <span class="rotulo">{{ total() === 1 ? 'curso' : 'cursos' }}</span>
     </div>
     <div>
       <span class="numero">{{ cargaHoraria() }} h</span>

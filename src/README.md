@@ -1,16 +1,16 @@
-# Aula 3 (03/12) · Testes de acessibilidade
+# Aula 1 (07/12) · Nomes e funções
 
-> Use no **seu `projeto-angular-sctec`**. Passo a passo completo em `DOC's - Semana 8`. Comandos: `README_COMANDOS.md`.
+> Use no **seu `projeto-angular-sctec`**. Passo a passo completo em `DOC's - Semana 9`. Comandos: `README_COMANDOS.md`.
 
 | TODO | Onde | O que |
 |---|---|---|
-| 1 | `app.html/.ts/.scss` | pular para o conteúdo |
-| 2 | `page-header` | um `h1` por página |
-| 3 | `lista-cursos.html` | uma imagem e botões com nome |
-| 4 | `contato.html` | `aria-invalid` e `aria-describedby` |
-| 5 | SCSS | contraste do foco |
-| 6 | `header.html`, cadastro, `package.json` | anúncios e `test:ci` |
+| S9.1 | `lista-cursos e templates` | nomes que revelam a intenção |
+| S9.2 | `shared/constantes` | números mágicos |
+| S9.3 | `shared/utils/cep` | funções pequenas |
+| S9.4 | `cadastro-aluno` | dividir buscarCep |
+| S9.5 | `formatar-quantidade` | "1 curso" |
+| S9.6 | `cadastro, contato, admin` | verbos nas funções |
 
 ## Como saber se deu certo
-- Início: 7 falhas e 44 sucessos.
-- Fim: **51 SUCCESS** com `npm run test:ci`.
+- Início: 7 vermelhos e 57 verdes.
+- Fim: **64 SUCCESS** com `ng test`.

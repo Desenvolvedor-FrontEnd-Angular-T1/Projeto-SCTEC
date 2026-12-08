@@ -14,7 +14,7 @@ export class Contato {
   contato: MensagemContato = { nome: '', email: '', mensagem: '' };
   enviada = signal<MensagemContato | null>(null);
 
-  enviar(form: NgForm): void {
+  enviarMensagem(form: NgForm): void {
     if (form.invalid) {
       form.control.markAllAsTouched();
       return;

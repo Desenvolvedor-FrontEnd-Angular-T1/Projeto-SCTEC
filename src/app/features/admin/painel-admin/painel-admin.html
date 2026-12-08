@@ -10,9 +10,10 @@
   <div class="card"><span class="valor">{{ auth.usuario()?.nome }}</span><span class="rotulo">administrador logado</span></div>
 </div>
 
+<!-- TODO S9.1 (parte c): troque as variáveis de uma letra: a -> area · n -> nivel -->
 <section class="card">
   <h3><mat-icon>add_circle</mat-icon> Novo curso</h3>
-  <form [formGroup]="form" (ngSubmit)="adicionar()" novalidate class="grade">
+  <form [formGroup]="form" (ngSubmit)="adicionarCurso()" novalidate class="grade">
     <mat-form-field appearance="outline" class="largo">
       <mat-label>Nome do curso</mat-label>
       <input matInput formControlName="nome" />
