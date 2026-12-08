@@ -27,11 +27,7 @@
 
   <div class="lista">
     @for (curso of cursosFiltrados(); track curso.id) {
-      <!-- TODO 3 (CARTÃO ACESSÍVEL):
-        a) há DUAS imagens iguais no cartão: apague a segunda (a que usa [src]);
-        b) no botão "Inscrever":        [attr.aria-label]="'Inscrever em ' + curso.nome"
-        c) no botão "Inscrito · cancelar": [attr.aria-label]="'Inscrito · cancelar: ' + curso.nome" -->
-      <mat-card appearance="outlined" class="curso" [class.inscrito]="idsInscritos().has(curso.id)">
+      <mat-card appearance="outlined" class="curso" [class.inscrito]="estaInscrito(curso.id)">
         
             <img
               mat-card-image
@@ -53,7 +49,7 @@
           <span class="carga" matTooltip="Carga horária total do curso">
             <mat-icon>schedule</mat-icon> {{ curso.cargaHoraria }} h
           </span>
-          @if (idsInscritos().has(curso.id)) {
+          @if (estaInscrito(curso.id)) {
             <button mat-stroked-button type="button" (click)="cancelar(curso.id)" [attr.aria-label]="'Inscrito · cancelar: ' + curso.nome">
               <mat-icon>check_circle</mat-icon> Inscrito · cancelar
             </button>

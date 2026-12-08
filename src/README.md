@@ -1,16 +1,16 @@
-# Aula 1 (07/12) · Nomes e funções
+# Aula 2 (08/12) · Comentários, formatação e testabilidade
 
 > Use no **seu `projeto-angular-sctec`**. Passo a passo completo em `DOC's - Semana 9`. Comandos: `README_COMANDOS.md`.
 
 | TODO | Onde | O que |
 |---|---|---|
-| S9.1 | `lista-cursos e templates` | nomes que revelam a intenção |
-| S9.2 | `shared/constantes` | números mágicos |
-| S9.3 | `shared/utils/cep` | funções pequenas |
-| S9.4 | `cadastro-aluno` | dividir buscarCep |
-| S9.5 | `formatar-quantidade` | "1 curso" |
-| S9.6 | `cadastro, contato, admin` | verbos nas funções |
+| S9.1 | `vários arquivos` | faxina nos comentários |
+| S9.2 | `package.json` | Prettier |
+| S9.3 | `auth-service` | relógio como parâmetro |
+| S9.4 | `auth-service` | armazenamento injetado |
+| S9.5 | `painel-admin/criar-curso` | função pura |
+| S9.6 | `formatar-quantidade.spec` | escrever testes |
 
 ## Como saber se deu certo
-- Início: 7 vermelhos e 57 verdes.
-- Fim: **64 SUCCESS** com `ng test`.
+- Início: 5 vermelhos, 2 pulados e 66 verdes.
+- Fim: **73 SUCCESS** com `ng test`.

@@ -48,13 +48,10 @@ export class ListaCursos implements OnInit {
     this.store.dispatch(CursosActions.cancelarInscricao({ cursoId }));
   }
 
-  // TODO S9.1 (NOMES): "inscritosSet" diz o TIPO (Set), não o que guarda.
-  //   a) com F2, renomeie inscritosSet para idsInscritos (confira o .html)
-  //   b) complete estaInscrito() e use no template:  estaInscrito(curso.id)
-  protected readonly idsInscritos = computed(() => new Set(this.inscritos()));
+  private readonly idsInscritos = computed(() => new Set(this.inscritos()));
 
   estaInscrito(cursoId: number): boolean {
-    return this.idsInscritos().has(cursoId); 
+    return this.idsInscritos().has(cursoId);
   }
 
   tentarNovamente(): void {

@@ -40,10 +40,9 @@
   <aside class="card dica">
     <h2><mat-icon>science</mat-icon> Usuários de teste</h2>
     <p>API pública DummyJSON. Clique para preencher:</p>
-    <!-- TODO S9.1 (parte d): troque "u" por "usuarioTeste" -->
-    @for (u of usuariosTeste; track u.username) {
-      <button mat-stroked-button type="button" (click)="preencher(u)">
-        {{ u.perfil }}: <strong>{{ u.username }}</strong>
+    @for (usuarioTeste of usuariosTeste; track usuarioTeste.username) {
+      <button mat-stroked-button type="button" (click)="preencher(usuarioTeste)">
+        {{ usuarioTeste.perfil }}: <strong>{{ usuarioTeste.username }}</strong>
       </button>
     }
   </aside>

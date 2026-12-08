@@ -29,3 +29,14 @@ describe('tokenExpirado', () => {
     expect(tokenExpirado('isto-nao-e-um-token')).toBeTrue();
   });
 });
+
+// Sem relógio falso: o "agora" entra como parâmetro. Teste mais curto e mais claro.
+describe('tokenExpirado com "agora" informado', () => {
+  it('vale enquanto "agora" é anterior à validade', () => {
+    expect(tokenExpirado(criarToken(1000), 999_000)).toBeFalse();
+  });
+
+  it('expira quando "agora" passa da validade', () => {
+    expect(tokenExpirado(criarToken(1000), 1_001_000)).toBeTrue();
+  });
+});

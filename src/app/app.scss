@@ -3,7 +3,7 @@
 
 :host { display: flex; flex-direction: column; min-height: 100vh; }
 
-// TODO 1 (parte C): o link fica fora da tela e aparece quando recebe o foco.
+// Classe criada para que o link fique fora da tela e apareça quando receber o foco.
   .pular {
     position: absolute;
     left: -999px;

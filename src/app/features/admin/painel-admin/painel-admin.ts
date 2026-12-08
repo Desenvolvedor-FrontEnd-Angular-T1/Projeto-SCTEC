@@ -9,8 +9,7 @@ import { Store } from '@ngrx/store';
 import { AuthService } from '@core/auth/auth-service';
 import { CursosActions } from '@core/state/cursos.actions';
 import { cursosFeature } from '@core/state/cursos.feature';
-import { NivelCurso, SharedModule } from '@shared';
-import { DURACAO_AVISO_MS } from '@shared/constantes/duracao-aviso';
+import { DURACAO_AVISO_MS, NivelCurso, SharedModule } from '@shared';
 
 @Component({
   selector: 'app-painel-admin',

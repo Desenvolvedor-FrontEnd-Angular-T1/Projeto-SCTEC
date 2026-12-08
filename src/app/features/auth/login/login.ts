@@ -4,10 +4,9 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, Validators } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { DURACAO_AVISO_MS } from '@shared/constantes/duracao-aviso';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '@core/auth/auth-service';
-import { SharedModule } from '@shared';
+import { DURACAO_AVISO_MS, SharedModule } from '@shared';
 
 interface UsuarioTeste {
   perfil: string;

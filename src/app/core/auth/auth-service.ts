@@ -27,6 +27,10 @@ interface UsuarioApi {
   role: string; // 'admin' | 'moderator' | 'user'
 }
 
+// TODO S9.4 (TESTABILIDADE - DEPENDÊNCIA ESCONDIDA):
+//   a) crie o campo:  private armazenamento = inject(ARMAZENAMENTO);
+//      (import { ARMAZENAMENTO } from './armazenamento';)
+//   b) troque TODOS os "localStorage." desta classe por "this.armazenamento."
 @Service()
 export class AuthService {
   private http = inject(HttpClient);
@@ -103,7 +107,9 @@ function paraUsuario(api: UsuarioApi): Usuario {
 
 // O JWT tem 3 partes separadas por ponto: HEADER.PAYLOAD.ASSINATURA
 // O PAYLOAD é só Base64 (qualquer um lê!). Nele vem "exp": a data de expiração em segundos.
-export function tokenExpirado(token: string): boolean {
+// TODO S9.3 (TESTABILIDADE - O RELÓGIO): quem chama passa a poder dizer que horas são.
+//   Troque Date.now() por "agora" dentro da função.
+export function tokenExpirado(token: string, agora: number = Date.now()): boolean {
   try {
     const payloadBase64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
     const payload = JSON.parse(atob(payloadBase64)) as { exp?: number };

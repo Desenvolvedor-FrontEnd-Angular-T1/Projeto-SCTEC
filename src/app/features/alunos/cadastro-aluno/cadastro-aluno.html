@@ -62,15 +62,13 @@
         <mat-hint>Digite o CEP e clique na lupa</mat-hint>
         <mat-error>O CEP precisa ter 8 números.</mat-error>
       </mat-form-field>
-      <!-- TODO 6 (parte B): no <p class="erro"> abaixo acrescente role="alert" -->
       @if (erroCep()) { <p class="erro" role="alert">{{ erroCep() }} </p> }
 
-      <!-- TODO S9.1 (parte e): troque "e" por "encontrado" -->
-      @if (endereco(); as e) {
+      @if (endereco(); as encontrado) {
         <div class="endereco">
           <strong>Endereço encontrado</strong>
-          <span>{{ e.logradouro || 'Logradouro não informado' }} - {{ e.bairro }}</span>
-          <span>{{ e.localidade }} / {{ e.uf }} · CEP {{ e.cep }}</span>
+          <span>{{ encontrado.logradouro || 'Logradouro não informado' }} - {{ encontrado.bairro }}</span>
+          <span>{{ encontrado.localidade }} / {{ encontrado.uf }} · CEP {{ encontrado.cep }}</span>
         </div>
       }
 

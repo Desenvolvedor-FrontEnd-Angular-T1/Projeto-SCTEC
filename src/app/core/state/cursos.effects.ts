@@ -7,8 +7,8 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { catchError, exhaustMap, map, of, tap } from 'rxjs';
 import { CursoService } from '@core/services/curso-service';
-import { CursosActions } from './cursos.actions';
 import { DURACAO_AVISO_MS } from '@shared/constantes/duracao-aviso';
+import { CursosActions } from './cursos.actions';
 
 // Effect que DESPACHA outra action (o caso mais comum)
 export const carregarCursos = createEffect(

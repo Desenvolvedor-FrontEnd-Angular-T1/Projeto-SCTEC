@@ -5,6 +5,12 @@ import { Service, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Endereco } from '@shared/models/endereco';
 
+// TODO S9.2 (FORMATAÇÃO):
+//   a) no package.json, em "scripts", acrescente:
+//        "format": "prettier --write \"src/**/*.{ts,html,scss}\"",
+//        "format:check": "prettier --check \"src/**/*.{ts,html,scss}\""
+//   b) faça um commit, rode  npm run format  e leia o git diff
+//   c) rode  npm run format:check  -> "All matched files use Prettier code style!"
 @Service()
 export class CepService {
   private http = inject(HttpClient);

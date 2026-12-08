@@ -10,7 +10,6 @@
   <div class="card"><span class="valor">{{ auth.usuario()?.nome }}</span><span class="rotulo">administrador logado</span></div>
 </div>
 
-<!-- TODO S9.1 (parte c): troque as variáveis de uma letra: a -> area · n -> nivel -->
 <section class="card">
   <h3><mat-icon>add_circle</mat-icon> Novo curso</h3>
   <form [formGroup]="form" (ngSubmit)="adicionarCurso()" novalidate class="grade">
@@ -23,8 +22,8 @@
     <mat-form-field appearance="outline">
       <mat-label>Área</mat-label>
       <mat-select formControlName="area">
-        @for (a of areas; track a) {
-          <mat-option [value]="a">{{ a }}</mat-option>
+        @for (area of areas; track area) {
+          <mat-option [value]="area">{{ area }}</mat-option>
         }
       </mat-select>
     </mat-form-field>
@@ -32,8 +31,8 @@
     <mat-form-field appearance="outline">
       <mat-label>Nível</mat-label>
       <mat-select formControlName="nivel">
-        @for (n of niveis; track n) {
-          <mat-option [value]="n">{{ n }}</mat-option>
+        @for (nivel of niveis; track nivel) {
+          <mat-option [value]="nivel">{{ nivel }}</mat-option>
         }
       </mat-select>
     </mat-form-field>
