@@ -8,5 +8,5 @@ import { Curso } from '@shared/models/curso';
 export type DadosDoCurso = Omit<Curso, 'id' | 'imagem'>;
 
 export function criarCurso(dados: DadosDoCurso, id: number): Curso {
-  return { ...dados, id: 0, imagem: '' }; // troque esta linha
+ return { ...dados, id, imagem: `https://picsum.photos/seed/${id}/800/450` };
 }

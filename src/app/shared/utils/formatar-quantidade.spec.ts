@@ -9,13 +9,11 @@ describe('formatarQuantidade', () => {
     expect(formatarQuantidade(3, 'curso', 'cursos')).toBe('3 cursos');
   });
 
-  // TODO S9.6 (TESTE É DOCUMENTAÇÃO): escreva os dois testes abaixo.
-  // Apague o pending() e use Arrange, Act, Assert.
   it('usa o plural quando é zero', () => {
-    pending('escreva este teste');
+    expect(formatarQuantidade(0, 'curso', 'cursos')).toBe('0 cursos');
   });
 
   it('funciona com outra palavra, como "inscrição"', () => {
-    pending('escreva este teste');
+    expect(formatarQuantidade(2, 'inscrição', 'inscrições')).toBe('2 inscrições');
   });
 });
