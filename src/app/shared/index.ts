@@ -12,4 +12,5 @@ export * from './models/usuario';
 export * from './utils/filtrar-cursos';
 export * from './utils/cep';
 export * from './utils/formatar-quantidade';
+export * from './utils/mensagem-de-erro-http';
 export * from './constantes/duracao-aviso';

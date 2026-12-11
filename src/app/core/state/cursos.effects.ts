@@ -3,12 +3,13 @@
 // assíncrono e DESPACHA uma nova action com o resultado:
 //   [Cursos] Carregar  ->  effect chama a API  ->  [Cursos] Carregar Sucesso  (ou Carregar Falha)
 import { inject } from '@angular/core';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { AvisoService } from '@core/services/aviso-service';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { catchError, exhaustMap, map, of, tap } from 'rxjs';
 import { CursoService } from '@core/services/curso-service';
 import { DURACAO_AVISO_MS } from '@shared/constantes/duracao-aviso';
 import { CursosActions } from './cursos.actions';
+import { mensagemDeErroHttp } from '@shared/utils/mensagem-de-erro-http';
 
 // Effect que DESPACHA outra action (o caso mais comum)
 export const carregarCursos = createEffect(
@@ -19,9 +20,12 @@ export const carregarCursos = createEffect(
         // 2) chama a API (exhaustMap ignora novos pedidos enquanto o atual não termina)
         cursoService.listar().pipe(
           map((cursos) => CursosActions.carregarSucesso({ cursos })), // 3a) deu certo
-          catchError(() =>
-            of(CursosActions.carregarFalha({ erro: 'Não foi possível carregar os cursos.' })),
-          ), // 3b) deu errado
+          catchError((falha: { status?: number }) => {
+            // 3b) deu errado
+            const padrao = 'Não foi possível carregar os cursos.';
+            const erro = mensagemDeErroHttp(falha.status, padrao);
+            return of(CursosActions.carregarFalha({ erro }));
+          }),
         ),
       ),
     ),
@@ -30,14 +34,10 @@ export const carregarCursos = createEffect(
 
 // Effect que NÃO despacha nada (dispatch: false): só mostra um aviso na tela
 export const avisarInscricao = createEffect(
-  (actions$ = inject(Actions), snackBar = inject(MatSnackBar)) =>
+  (actions$ = inject(Actions), aviso = inject(AvisoService)) =>
     actions$.pipe(
       ofType(CursosActions.inscrever),
-      tap(() =>
-        snackBar.open('Inscrição realizada! Veja em "Inscrições".', 'OK', {
-          duration: DURACAO_AVISO_MS.CURTO,
-        }),
-      ),
+      tap(() => aviso.informar('Inscrição realizada! Veja em "Inscrições".')),
     ),
   { functional: true, dispatch: false },
 );

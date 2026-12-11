@@ -7,6 +7,7 @@ import { Store } from '@ngrx/store';
 import { CursosActions } from '@core/state/cursos.actions';
 import { cursosFeature } from '@core/state/cursos.feature';
 import { SharedModule, filtrarCursos } from '@shared';
+import { carregarCursosSeVazio } from '@core/state/carregar-cursos-se-vazio';
 
 @Component({
   selector: 'app-lista-cursos',
@@ -33,10 +34,7 @@ export class ListaCursos implements OnInit {
   }
 
   ngOnInit(): void {
-    // Só busca na API se a lista ainda estiver vazia (a Store funciona como um cache)
-    if (this.cursos().length === 0) {
-      this.store.dispatch(CursosActions.carregar());
-    }
+    carregarCursosSeVazio(this.store);
   }
 
   // ESCRITA: a página só AVISA o que aconteceu

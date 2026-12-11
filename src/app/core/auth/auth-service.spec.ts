@@ -34,6 +34,18 @@ describe('AuthService · sessão salva', () => {
     expect(auth.usuario()?.nome).toBe('Ana');
   });
 
+  it('sessão corrompida: o app abre deslogado e limpa o que estava quebrado', () => {
+    const armazenamento = criarArmazenamentoFalso({
+      'sctec.token': TOKEN_VALIDO,
+      'sctec.usuario': '{ isto não é JSON',
+    });
+
+    const auth = criarService(armazenamento);
+
+    expect(auth.estaLogado()).toBeFalse();
+    expect(armazenamento.getItem('sctec.usuario')).toBeNull();
+  });
+
   it('logout apaga a sessão do armazenamento', () => {
     const armazenamento = criarArmazenamentoFalso({
       'sctec.token': TOKEN_VALIDO,

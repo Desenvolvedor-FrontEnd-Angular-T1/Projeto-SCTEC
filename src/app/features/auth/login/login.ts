@@ -3,10 +3,10 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, Validators } from '@angular/forms';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { AvisoService } from '@core/services/aviso-service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '@core/auth/auth-service';
-import { DURACAO_AVISO_MS, SharedModule } from '@shared';
+import { DURACAO_AVISO_MS, mensagemDeErroHttp, SharedModule } from '@shared';
 
 interface UsuarioTeste {
   perfil: string;
@@ -25,7 +25,7 @@ export class Login {
   private auth = inject(AuthService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
-  private snackBar = inject(MatSnackBar);
+  private aviso = inject(AvisoService);
 
   form = this.fb.group({
     username: ['', Validators.required],
@@ -57,9 +57,7 @@ export class Login {
     this.auth.login(this.form.getRawValue()).subscribe({
       next: (usuario) => {
         this.carregando.set(false);
-        this.snackBar.open(`Bem-vindo(a), ${usuario.nome}!`, 'OK', {
-          duration: DURACAO_AVISO_MS.CURTO,
-        });
+        this.aviso.informar(`Bem-vindo(a), ${usuario.nome}!`);
         // Volta para a página que a pessoa tentou abrir (o guard guardou em ?returnUrl=)
         const destino = this.route.snapshot.queryParamMap.get('returnUrl') ?? '/inscricoes';
         this.router.navigateByUrl(destino);
@@ -76,5 +74,5 @@ export class Login {
 function mensagemDeErro(status: number): string {
   if (status === 400) return 'Usuário ou senha inválidos.'; // a API recusou as credenciais
   if (status === 401) return 'Não autorizado (401): o token não chegou à API.'; // faltou o Authorization
-  return 'Não foi possível entrar. Verifique a internet.'; // status 0 = sem resposta
+  return mensagemDeErroHttp(status, 'Não foi possível entrar.');
 }

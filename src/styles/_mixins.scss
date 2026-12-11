@@ -30,6 +30,8 @@
 }
 
 // FOCO VISÍVEL: acessibilidade para quem navega pelo teclado (Tab).
+// _mixins.scss
+
 @mixin foco-visivel {
   outline: 3px solid var(--foco);
   outline-offset: 2px;
