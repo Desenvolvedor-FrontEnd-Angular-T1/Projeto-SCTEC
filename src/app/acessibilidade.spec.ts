@@ -17,6 +17,7 @@ import { Contato } from '@features/contato/contato';
 import { ListaCursos } from '@features/cursos/lista-cursos/lista-cursos';
 import { verificarAcessibilidade } from '../testing/acessibilidade';
 import { CURSOS_FALSOS } from '../testing/cursos-falsos';
+import { responderCursos } from '../testing/responder-cursos';
 import { App } from './app';
 
 describe('Acessibilidade', () => {
@@ -45,7 +46,7 @@ describe('Acessibilidade', () => {
 
   async function abrirCursos(): Promise<HTMLElement> {
     const { fixture, tela } = await abrir(ListaCursos);
-    TestBed.inject(HttpTestingController).expectOne('api/cursos.json').flush(CURSOS_FALSOS);
+    responderCursos(TestBed.inject(HttpTestingController), CURSOS_FALSOS);
     await fixture.whenStable();
     return tela;
   }

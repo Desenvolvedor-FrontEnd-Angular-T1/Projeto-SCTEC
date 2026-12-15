@@ -7,4 +7,5 @@ export const environment = {
   nome: 'produção',
   apiAuth: 'https://dummyjson.com/auth',
   apiCursos: 'api/cursos.json',
+  apiCursosParceiro: 'api/cursos-parceiro.json',
 };

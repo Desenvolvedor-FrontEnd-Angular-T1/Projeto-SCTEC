@@ -4,15 +4,11 @@
 // o curso novo aparece na hora em /cursos, sem nenhuma ligação direta entre as páginas.
 import { Component, OnInit, inject } from '@angular/core';
 import { NonNullableFormBuilder, Validators } from '@angular/forms';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { Store } from '@ngrx/store';
-import { AuthService } from '@core/auth/auth-service';
-import { CursosActions } from '@core/state/cursos.actions';
-import { cursosFeature } from '@core/state/cursos.feature';
-import { DURACAO_AVISO_MS, NivelCurso, SharedModule } from '@shared';
-import { criarCurso } from './criar-curso';
-import { carregarCursosSeVazio } from '@core/state/carregar-cursos-se-vazio';
 import { AvisoService } from '@core/services/aviso-service';
+import { AuthService } from '@core/auth/auth-service';
+import { CursosFacade } from '@core/state/cursos-facade';
+import { NivelCurso, SharedModule } from '@shared';
+import { criarCurso } from './criar-curso';
 
 @Component({
   selector: 'app-painel-admin',
@@ -21,13 +17,13 @@ import { AvisoService } from '@core/services/aviso-service';
   styleUrl: './painel-admin.scss',
 })
 export class PainelAdmin implements OnInit {
-  private store = inject(Store);
+  private facade = inject(CursosFacade);
   private fb = inject(NonNullableFormBuilder);
   private aviso = inject(AvisoService);
   protected readonly auth = inject(AuthService);
 
-  protected readonly cursos = this.store.selectSignal(cursosFeature.selectLista);
-  protected readonly totalInscritos = this.store.selectSignal(cursosFeature.selectTotalInscritos);
+  protected readonly cursos = this.facade.cursos;
+  protected readonly totalInscritos = this.facade.totalInscritos;
 
   readonly areas = ['Front-End', 'Back-End', 'Dados', 'Design', 'Mobile'];
   readonly niveis: NivelCurso[] = ['Iniciante', 'Intermediário', 'Avançado'];
@@ -41,7 +37,7 @@ export class PainelAdmin implements OnInit {
   });
 
   ngOnInit(): void {
-    carregarCursosSeVazio(this.store);
+    this.facade.carregarSeVazio();
   }
 
   adicionarCurso(): void {
@@ -51,7 +47,7 @@ export class PainelAdmin implements OnInit {
     }
     // id provisório: num back-end real, quem gera é o banco de dados
     const curso = criarCurso(this.form.getRawValue(), Date.now());
-    this.store.dispatch(CursosActions.adicionarCurso({ curso }));
+    this.facade.adicionar(curso);
     this.aviso.informar(`Curso "${curso.nome}" adicionado ao catálogo.`);
     this.form.reset();
   }

@@ -8,9 +8,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { Store } from '@ngrx/store';
 import { AuthService } from '@core/auth/auth-service';
-import { cursosFeature } from '@core/state/cursos.feature';
+import { CursosFacade } from '@core/state/cursos-facade';
 
 @Component({
   selector: 'app-header',
@@ -26,7 +25,6 @@ import { cursosFeature } from '@core/state/cursos.feature';
   styleUrl: './header.scss',
 })
 export class Header {
-  private store = inject(Store);
   protected readonly auth = inject(AuthService);
 
   protected readonly titulo = 'Portal do Aluno';
@@ -35,7 +33,7 @@ export class Header {
   protected readonly menuAberto = signal(false);
 
   // Estado GLOBAL: o mesmo número em qualquer página
-  protected readonly totalInscritos = this.store.selectSignal(cursosFeature.selectTotalInscritos);
+  protected readonly totalInscritos = inject(CursosFacade).totalInscritos;
 
   alternarMenu(): void {
     this.menuAberto.update((aberto) => !aberto);

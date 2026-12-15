@@ -14,8 +14,7 @@
         [(ngModel)]="contato.nome"
         #nome="ngModel"
         required
-        minl
-        ength="3"
+        minlength="3"
         [attr.aria-invalid]="mostrarErro(nome, f)"
         [attr.aria-describedby]="mostrarErro(nome, f) ? 'nome-erro' : null"
       />

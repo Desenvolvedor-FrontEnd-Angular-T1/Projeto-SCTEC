@@ -5,14 +5,7 @@ import { Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, Validators } from '@angular/forms';
 import { AvisoService } from '@core/services/aviso-service';
 import { CepService } from '@core/services/cep-service';
-import {
-  Aluno,
-  DURACAO_AVISO_MS,
-  Endereco,
-  SharedModule,
-  ehCepCompleto,
-  somenteNumeros,
-} from '@shared';
+import { Aluno, Endereco, SharedModule, ehCepCompleto, somenteNumeros } from '@shared';
 
 @Component({
   selector: 'app-cadastro-aluno',
@@ -49,7 +42,7 @@ export class CadastroAluno {
     }
     const dados = this.form.getRawValue();
     this.alunoSalvo.set({ ...dados, cadastradoEm: new Date() });
-    this.aviso.informar(`Aluno ${dados.nome} cadastrado com sucesso!`);
+    this.aviso.confirmar(`Aluno ${dados.nome} cadastrado com sucesso!`);
   }
 
   limparFormulario(): void {

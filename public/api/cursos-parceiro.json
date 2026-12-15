@@ -1,0 +1,20 @@
+[
+  {
+    "code": 1,
+    "title": "Fundamentos de Computação em Nuvem",
+    "track": "Infraestrutura",
+    "difficulty": "basic",
+    "workloadMinutes": 2400,
+    "summary": "Servidores, armazenamento e publicação de aplicações na nuvem.",
+    "coverUrl": "https://picsum.photos/seed/parceiro-nuvem/800/450"
+  },
+  {
+    "code": 2,
+    "title": "Testes Automatizados na Prática",
+    "track": "Qualidade",
+    "difficulty": "intermediate",
+    "workloadMinutes": 3600,
+    "summary": "Testes unitários, de integração e de ponta a ponta no dia a dia do time.",
+    "coverUrl": "https://picsum.photos/seed/parceiro-testes/800/450"
+  }
+]

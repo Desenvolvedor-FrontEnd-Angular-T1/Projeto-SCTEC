@@ -1,11 +1,11 @@
-# Comandos da Semana 9
+# Comandos da Semana 10
 
 ```bash
 git add .
 git commit -m "..."
 ng test                  # observa e re-executa
 npm run test:ci          # uma vez, sem janela, com cobertura
-npm run format           # a partir da Aula 2 (TODO S9.2)
+npm run format
 npm run format:check
 ng serve -o
 ng build

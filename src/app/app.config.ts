@@ -4,11 +4,10 @@
 // Semana 7 · Aula 3: preloading e environment.
 import {
   ApplicationConfig,
+  ErrorHandler,
   LOCALE_ID,
   provideBrowserGlobalErrorListeners,
-  ErrorHandler,
 } from '@angular/core';
-import { TratadorGlobalDeErros } from '@core/errors/tratador-global-de-erros';
 import { registerLocaleData } from '@angular/common';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import localePt from '@angular/common/locales/pt';
@@ -17,6 +16,7 @@ import { provideEffects } from '@ngrx/effects';
 import { provideState, provideStore } from '@ngrx/store';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
 import { provideNgxMask } from 'ngx-mask';
+import { TratadorGlobalDeErros } from '@core/errors/tratador-global-de-erros';
 import { authInterceptor } from '@core/auth/auth-interceptor';
 import * as cursosEffects from '@core/state/cursos.effects';
 import { cursosFeature } from '@core/state/cursos.feature';
@@ -28,7 +28,6 @@ registerLocaleData(localePt);
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-
     { provide: ErrorHandler, useClass: TratadorGlobalDeErros },
     provideRouter(routes, withPreloading(PreloadAllModules)),
     // Aula 2: todo pedido HTTP passa pelo authInterceptor (coloca o token)

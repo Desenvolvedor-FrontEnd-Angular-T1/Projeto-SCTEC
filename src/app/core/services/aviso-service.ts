@@ -1,3 +1,4 @@
+// aviso-service.ts - o ÚNICO lugar do projeto que sabe como mostrar um aviso na tela.
 import { Service, inject } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { DURACAO_AVISO_MS } from '@shared/constantes/duracao-aviso';

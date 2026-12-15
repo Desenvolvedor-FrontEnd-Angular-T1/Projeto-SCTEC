@@ -1,3 +1,4 @@
+// carregar-cursos-se-vazio.ts - a Store funciona como cache: só busca se ainda não tem nada.
 import { Store } from '@ngrx/store';
 import { CursosActions } from './cursos.actions';
 import { cursosFeature } from './cursos.feature';

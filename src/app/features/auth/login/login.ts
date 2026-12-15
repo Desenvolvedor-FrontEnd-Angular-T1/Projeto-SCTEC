@@ -6,7 +6,7 @@ import { NonNullableFormBuilder, Validators } from '@angular/forms';
 import { AvisoService } from '@core/services/aviso-service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '@core/auth/auth-service';
-import { DURACAO_AVISO_MS, mensagemDeErroHttp, SharedModule } from '@shared';
+import { SharedModule, mensagemDeErroHttp } from '@shared';
 
 interface UsuarioTeste {
   perfil: string;

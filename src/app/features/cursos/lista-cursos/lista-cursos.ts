@@ -3,12 +3,15 @@
 //   LÊ da Store com selectSignal(selector)   -> devolve um signal (igual aos da Semana 4)
 //   AVISA a Store com dispatch(action)        -> o reducer/effect fazem o resto
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { CursosFacade } from '@core/state/cursos-facade';
 import { Store } from '@ngrx/store';
+import { carregarCursosSeVazio } from '@core/state/carregar-cursos-se-vazio';
 import { CursosActions } from '@core/state/cursos.actions';
 import { cursosFeature } from '@core/state/cursos.feature';
 import { SharedModule, filtrarCursos } from '@shared';
-import { carregarCursosSeVazio } from '@core/state/carregar-cursos-se-vazio';
 
+// TODO S10.6 (USAR A FACADE): troque o Store por inject(CursosFacade) nesta página,
+//   em minhas-inscricoes.ts, painel-admin.ts e header.ts.
 @Component({
   selector: 'app-lista-cursos',
   imports: [SharedModule],
@@ -16,13 +19,12 @@ import { carregarCursosSeVazio } from '@core/state/carregar-cursos-se-vazio';
   styleUrl: './lista-cursos.scss',
 })
 export class ListaCursos implements OnInit {
-  private store = inject(Store);
+  private facade = inject(CursosFacade);
 
-  // LEITURA: cada selector vira um signal
-  protected readonly cursos = this.store.selectSignal(cursosFeature.selectLista);
-  protected readonly carregando = this.store.selectSignal(cursosFeature.selectCarregando);
-  protected readonly erro = this.store.selectSignal(cursosFeature.selectErro);
-  protected readonly inscritos = this.store.selectSignal(cursosFeature.selectInscritos);
+  // LEITURA: a página só conhece a Facade
+  protected readonly cursos = this.facade.cursos;
+  protected readonly carregando = this.facade.carregando;
+  protected readonly erro = this.facade.erro;
 
   // Semana 8: BUSCA. O que a pessoa digita é estado LOCAL (só esta página usa): signal.
   protected readonly termo = signal('');
@@ -34,25 +36,22 @@ export class ListaCursos implements OnInit {
   }
 
   ngOnInit(): void {
-    carregarCursosSeVazio(this.store);
+    this.facade.carregarSeVazio();
   }
 
-  // ESCRITA: a página só AVISA o que aconteceu
   inscrever(cursoId: number): void {
-    this.store.dispatch(CursosActions.inscrever({ cursoId }));
+    this.facade.inscrever(cursoId);
   }
 
   cancelar(cursoId: number): void {
-    this.store.dispatch(CursosActions.cancelarInscricao({ cursoId }));
+    this.facade.cancelar(cursoId);
   }
 
-  private readonly idsInscritos = computed(() => new Set(this.inscritos()));
-
   estaInscrito(cursoId: number): boolean {
-    return this.idsInscritos().has(cursoId);
+    return this.facade.estaInscrito(cursoId);
   }
 
   tentarNovamente(): void {
-    this.store.dispatch(CursosActions.carregar());
+    this.facade.recarregar();
   }
 }

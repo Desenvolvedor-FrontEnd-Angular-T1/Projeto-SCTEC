@@ -10,6 +10,7 @@ import { Store, provideState, provideStore } from '@ngrx/store';
 import * as cursosEffects from '@core/state/cursos.effects';
 import { cursosFeature } from '@core/state/cursos.feature';
 import { CURSOS_FALSOS } from '../../../../testing/cursos-falsos';
+import { responderCursos } from '../../../../testing/responder-cursos';
 import { ListaCursos } from './lista-cursos';
 
 describe('ListaCursos (integração)', () => {
@@ -37,7 +38,7 @@ describe('ListaCursos (integração)', () => {
   });
 
   async function responderApi(): Promise<void> {
-    api.expectOne('api/cursos.json').flush(CURSOS_FALSOS);
+    responderCursos(api, CURSOS_FALSOS);
     await fixture.whenStable();
   }
 

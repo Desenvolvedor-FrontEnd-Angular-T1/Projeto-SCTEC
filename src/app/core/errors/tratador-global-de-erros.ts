@@ -1,3 +1,4 @@
+// tratador-global-de-erros.ts - todo erro que ninguém tratou cai aqui.
 import { ErrorHandler, Service, inject } from '@angular/core';
 import { AvisoService } from '@core/services/aviso-service';
 

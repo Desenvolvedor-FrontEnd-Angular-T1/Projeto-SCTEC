@@ -1,3 +1,4 @@
+// mensagem-de-erro-http.ts - transforma o status HTTP em uma frase que a pessoa entende.
 export const SEM_CONEXAO = 'Sem conexão. Verifique sua internet e tente novamente.';
 
 export function mensagemDeErroHttp(status: number | undefined, padrao: string): string {

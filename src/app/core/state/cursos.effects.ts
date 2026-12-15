@@ -3,13 +3,12 @@
 // assíncrono e DESPACHA uma nova action com o resultado:
 //   [Cursos] Carregar  ->  effect chama a API  ->  [Cursos] Carregar Sucesso  (ou Carregar Falha)
 import { inject } from '@angular/core';
-import { AvisoService } from '@core/services/aviso-service';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { catchError, exhaustMap, map, of, tap } from 'rxjs';
+import { AvisoService } from '@core/services/aviso-service';
 import { CursoService } from '@core/services/curso-service';
-import { DURACAO_AVISO_MS } from '@shared/constantes/duracao-aviso';
-import { CursosActions } from './cursos.actions';
 import { mensagemDeErroHttp } from '@shared/utils/mensagem-de-erro-http';
+import { CursosActions } from './cursos.actions';
 
 // Effect que DESPACHA outra action (o caso mais comum)
 export const carregarCursos = createEffect(
