@@ -1,3 +1,5 @@
+// curso-service.ts - ACESSO À API de cursos (Semana 7 · Aula 1).
+// O service só BUSCA os dados. Quem GUARDA os dados é a Store do NgRx.
 import { HttpClient } from '@angular/common/http';
 import { Service, inject } from '@angular/core';
 import { Observable, catchError, forkJoin, map, of } from 'rxjs';

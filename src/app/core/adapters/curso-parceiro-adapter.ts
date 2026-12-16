@@ -1,10 +1,5 @@
 // curso-parceiro-adapter.ts - PADRÃO ADAPTER (estrutural).
 // A API do parceiro fala outro "idioma". O adapter traduz para o NOSSO Curso.
-// TODO S10.3 (ADAPTER):
-//   a) id           = BASE_ID_PARCEIRO + code   (para não repetir os ids do portal)
-//   b) nome <- title | area <- track | descricao <- summary | imagem <- coverUrl
-//   c) nivel        = NIVEL_POR_DIFICULDADE[difficulty]
-//   d) cargaHoraria = Math.round(workloadMinutes / MINUTOS_POR_HORA)
 import { Curso, NivelCurso } from '@shared/models/curso';
 
 export interface CursoParceiro {

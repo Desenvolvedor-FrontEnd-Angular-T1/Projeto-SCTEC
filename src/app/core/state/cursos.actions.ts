@@ -19,6 +19,9 @@ export const CursosActions = createActionGroup({
     Inscrever: props<{ cursoId: number }>(),
     'Cancelar Inscricao': props<{ cursoId: number }>(),
 
+    // Semana 10: devolve para a Store o que estava salvo no navegador
+    'Restaurar Inscricoes': props<{ cursoIds: number[] }>(),
+
     // Aula 2: só o ADMIN dispara (painel protegido por perfilGuard)
     'Adicionar Curso': props<{ curso: Curso }>(),
   },

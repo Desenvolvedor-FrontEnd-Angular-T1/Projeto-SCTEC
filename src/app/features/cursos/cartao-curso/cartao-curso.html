@@ -1,0 +1,42 @@
+<mat-card appearance="outlined" class="curso" [class.inscrito]="inscrito()">
+  <img
+    mat-card-image
+    [ngSrc]="curso().imagem"
+    width="800"
+    height="450"
+    [priority]="prioridade()"
+    [alt]="'Capa do curso ' + curso().nome"
+  />
+
+  <mat-card-header>
+    <mat-card-title>{{ curso().nome }}</mat-card-title>
+    <mat-card-subtitle>{{ curso().area }} · {{ curso().nivel }}</mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    <p>{{ curso().descricao }}</p>
+  </mat-card-content>
+  <mat-card-actions>
+    <span class="carga" matTooltip="Carga horária total do curso">
+      <mat-icon>schedule</mat-icon> {{ curso().cargaHoraria }} h
+    </span>
+    @if (inscrito()) {
+      <button
+        mat-stroked-button
+        type="button"
+        (click)="cancelar.emit(curso().id)"
+        [attr.aria-label]="'Inscrito · cancelar: ' + curso().nome"
+      >
+        <mat-icon>check_circle</mat-icon> Inscrito · cancelar
+      </button>
+    } @else {
+      <button
+        mat-flat-button
+        type="button"
+        (click)="inscrever.emit(curso().id)"
+        [attr.aria-label]="'Inscrever em ' + curso().nome"
+      >
+        <mat-icon>add</mat-icon> Inscrever
+      </button>
+    }
+  </mat-card-actions>
+</mat-card>

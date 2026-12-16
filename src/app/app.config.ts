@@ -7,13 +7,15 @@ import {
   ErrorHandler,
   LOCALE_ID,
   provideBrowserGlobalErrorListeners,
+  provideEnvironmentInitializer,
+  inject,
 } from '@angular/core';
 import { registerLocaleData } from '@angular/common';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import localePt from '@angular/common/locales/pt';
 import { PreloadAllModules, provideRouter, withPreloading } from '@angular/router';
 import { provideEffects } from '@ngrx/effects';
-import { provideState, provideStore } from '@ngrx/store';
+import { provideState, provideStore, Store } from '@ngrx/store';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
 import { provideNgxMask } from 'ngx-mask';
 import { TratadorGlobalDeErros } from '@core/errors/tratador-global-de-erros';
@@ -22,6 +24,9 @@ import * as cursosEffects from '@core/state/cursos.effects';
 import { cursosFeature } from '@core/state/cursos.feature';
 import { environment } from '@env/environment';
 import { routes } from './app.routes';
+import { lerInscricoesSalvas } from '@core/state/inscricoes-salvas';
+import { ARMAZENAMENTO } from '@core/auth/armazenamento';
+import { CursosActions } from '@core/state/cursos.actions';
 
 registerLocaleData(localePt);
 
@@ -39,7 +44,10 @@ export const appConfig: ApplicationConfig = {
     provideStore(),
     provideState(cursosFeature),
     provideEffects(cursosEffects),
-    // Redux DevTools (extensão do Chrome): histórico de actions e "viagem no tempo"
+    provideEnvironmentInitializer(() => {
+      const cursoIds = lerInscricoesSalvas(inject(ARMAZENAMENTO));
+      inject(Store).dispatch(CursosActions.restaurarInscricoes({ cursoIds }));
+    }),
     provideStoreDevtools({ maxAge: 25, logOnly: environment.production }),
   ],
 };

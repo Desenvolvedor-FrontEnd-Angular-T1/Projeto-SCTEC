@@ -1,3 +1,6 @@
+// curso-builder.ts - PADRÃO BUILDER (criação).
+// Monta um Curso passo a passo. O teste informa SÓ o que importa para ele.
+//   umCurso().comNivel('Avançado').comCargaHoraria(160).construir()
 import { Curso, NivelCurso } from '../app/shared/models/curso';
 
 class CursoBuilder {

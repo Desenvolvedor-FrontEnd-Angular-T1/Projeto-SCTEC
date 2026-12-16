@@ -1,3 +1,5 @@
+// cursos-facade.ts - PADRÃO FACADE (estrutural): a "recepção" do estado de cursos.
+// As páginas pedem o que precisam aqui, sem conhecer Store, actions ou selectors.
 import { Service, computed, inject } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { Curso } from '@shared/models/curso';

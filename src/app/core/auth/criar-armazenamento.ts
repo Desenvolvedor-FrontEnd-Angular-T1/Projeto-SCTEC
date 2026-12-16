@@ -1,3 +1,5 @@
+// criar-armazenamento.ts - PADRÃO FACTORY (criação).
+// Quem pede um armazenamento não precisa saber QUAL classe vai receber.
 import { ArmazenamentoEmMemoria } from './armazenamento-em-memoria';
 
 const CHAVE_DE_TESTE = 'sctec.teste';

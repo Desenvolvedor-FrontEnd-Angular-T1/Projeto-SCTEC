@@ -16,4 +16,11 @@ export class AvisoService {
   confirmar(mensagem: string): void {
     this.snackBar.open(mensagem, 'Fechar', { duration: DURACAO_AVISO_MS.LONGO });
   }
+
+  oferecerDesfazer(mensagem: string, aoDesfazer: () => void): void {
+    this.snackBar
+      .open(mensagem, 'Desfazer', { duration: DURACAO_AVISO_MS.LONGO })
+      .onAction()
+      .subscribe(() => aoDesfazer());
+  }
 }

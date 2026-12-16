@@ -4,11 +4,15 @@
 //   [Cursos] Carregar  ->  effect chama a API  ->  [Cursos] Carregar Sucesso  (ou Carregar Falha)
 import { inject } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { catchError, exhaustMap, map, of, tap } from 'rxjs';
+import { Store } from '@ngrx/store';
+import { catchError, exhaustMap, map, of, tap, withLatestFrom } from 'rxjs';
 import { AvisoService } from '@core/services/aviso-service';
+import { ARMAZENAMENTO } from '@core/auth/armazenamento';
 import { CursoService } from '@core/services/curso-service';
 import { mensagemDeErroHttp } from '@shared/utils/mensagem-de-erro-http';
 import { CursosActions } from './cursos.actions';
+import { cursosFeature } from './cursos.feature';
+import { CHAVE_INSCRICOES } from './inscricoes-salvas';
 
 // Effect que DESPACHA outra action (o caso mais comum)
 export const carregarCursos = createEffect(
@@ -37,6 +41,16 @@ export const avisarInscricao = createEffect(
     actions$.pipe(
       ofType(CursosActions.inscrever),
       tap(() => aviso.informar('Inscrição realizada! Veja em "Inscrições".')),
+    ),
+  { functional: true, dispatch: false },
+);
+
+export const salvarInscricoes = createEffect(
+  (actions$ = inject(Actions), store = inject(Store), armazenamento = inject(ARMAZENAMENTO)) =>
+    actions$.pipe(
+      ofType(CursosActions.inscrever, CursosActions.cancelarInscricao),
+      withLatestFrom(store.select(cursosFeature.selectInscritos)),
+      tap(([, ids]) => armazenamento.setItem(CHAVE_INSCRICOES, JSON.stringify(ids))),
     ),
   { functional: true, dispatch: false },
 );
