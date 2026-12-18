@@ -19,13 +19,17 @@ export class ListaCursos implements OnInit {
   protected readonly cursos = this.facade.cursos;
   protected readonly carregando = this.facade.carregando;
   protected readonly erro = this.facade.erro;
+
+  // Semana 8: BUSCA. O que a pessoa digita é estado LOCAL (só esta página usa): signal.
   protected readonly termo = signal('');
+  // dado DERIVADO: recalcula quando a lista ou o termo mudam
+  protected readonly cursosFiltrados = computed(() => filtrarCursos(this.cursos(), this.termo()));
 
   buscar(termo: string): void {
     this.termo.set(termo);
   }
 
-  protected readonly cursosFiltrados = computed(() => filtrarCursos(this.cursos(), this.termo()));
+  // STRATEGY: a página guarda QUAL estratégia; quem ordena é ordenarCursos
   protected readonly ordenacoes = ORDENACOES;
   protected readonly ordenacao = signal<IdOrdenacao>('catalogo');
   protected readonly cursosVisiveis = computed(() =>

@@ -17,6 +17,7 @@ export class AvisoService {
     this.snackBar.open(mensagem, 'Fechar', { duration: DURACAO_AVISO_MS.LONGO });
   }
 
+  /** Aviso com a chance de voltar atrás. */
   oferecerDesfazer(mensagem: string, aoDesfazer: () => void): void {
     this.snackBar
       .open(mensagem, 'Desfazer', { duration: DURACAO_AVISO_MS.LONGO })

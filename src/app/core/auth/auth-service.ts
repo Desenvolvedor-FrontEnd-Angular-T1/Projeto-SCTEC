@@ -11,12 +11,10 @@ import { Router } from '@angular/router';
 import { Observable, map, switchMap, tap } from 'rxjs';
 import { Credenciais, RespostaLogin, Usuario } from '@shared/models/usuario';
 import { environment } from '@env/environment';
-import { ARMAZENAMENTO } from './armazenamento';
+import { SessaoStorage } from './sessao-storage';
 
 // Aula 3: o endereço da API vem do ENVIRONMENT (muda entre desenvolvimento e produção)
 export const API_AUTH = environment.apiAuth;
-const CHAVE_TOKEN = 'sctec.token';
-const CHAVE_USUARIO = 'sctec.usuario';
 
 // Formato (resumido) que o GET /auth/me devolve
 interface UsuarioApi {
@@ -32,7 +30,7 @@ interface UsuarioApi {
 export class AuthService {
   private http = inject(HttpClient);
   private router = inject(Router);
-  private armazenamento = inject(ARMAZENAMENTO);
+  private sessao = inject(SessaoStorage);
 
   // ESTADO (privado, só o service altera)
   private readonly _token = signal<string | null>(null);
@@ -71,34 +69,26 @@ export class AuthService {
   }
 
   private salvarSessao(): void {
-    this.armazenamento.setItem(CHAVE_TOKEN, this._token() ?? '');
-    this.armazenamento.setItem(CHAVE_USUARIO, JSON.stringify(this._usuario()));
+    const token = this._token();
+    const usuario = this._usuario();
+    if (token && usuario) {
+      this.sessao.salvar({ token, usuario });
+    }
   }
 
   private limparSessao(): void {
     this._token.set(null);
     this._usuario.set(null);
-    this.armazenamento.removeItem(CHAVE_TOKEN);
-    this.armazenamento.removeItem(CHAVE_USUARIO);
+    this.sessao.limpar();
   }
 
   // Ao abrir o app (ou F5): recupera a sessão, se o token ainda for válido
   private restaurarSessao(): void {
-    const token = this.armazenamento.getItem(CHAVE_TOKEN);
-    const usuario = this.armazenamento.getItem(CHAVE_USUARIO);
-    if (token && usuario && !tokenExpirado(token)) {
-      this.restaurarUsuario(token, usuario);
+    const salva = this.sessao.ler();
+    if (salva && !tokenExpirado(salva.token)) {
+      this._token.set(salva.token);
+      this._usuario.set(salva.usuario);
     } else {
-      this.limparSessao();
-    }
-  }
-
-  private restaurarUsuario(token: string, usuarioSalvo: string): void {
-    try {
-      this._usuario.set(JSON.parse(usuarioSalvo) as Usuario);
-      this._token.set(token);
-    } catch {
-      // texto corrompido (edição manual, gravação interrompida): começa deslogado
       this.limparSessao();
     }
   }

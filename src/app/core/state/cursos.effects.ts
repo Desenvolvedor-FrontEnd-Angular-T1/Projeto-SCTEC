@@ -45,6 +45,7 @@ export const avisarInscricao = createEffect(
   { functional: true, dispatch: false },
 );
 
+// OBSERVER: observa as inscrições e grava no navegador
 export const salvarInscricoes = createEffect(
   (actions$ = inject(Actions), store = inject(Store), armazenamento = inject(ARMAZENAMENTO)) =>
     actions$.pipe(

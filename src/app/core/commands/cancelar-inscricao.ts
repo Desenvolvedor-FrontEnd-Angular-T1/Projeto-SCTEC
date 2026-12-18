@@ -1,3 +1,4 @@
+// cancelar-inscricao.ts - o comando "cancelar inscrição".
 import { CursosFacade } from '@core/state/cursos-facade';
 import { Comando } from './comando';
 

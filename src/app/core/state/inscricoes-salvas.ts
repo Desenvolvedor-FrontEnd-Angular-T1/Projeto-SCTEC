@@ -1,3 +1,4 @@
+// inscricoes-salvas.ts - como as inscrições são lidas do armazenamento.
 export const CHAVE_INSCRICOES = 'sctec.inscricoes';
 
 export function lerInscricoesSalvas(armazenamento: Storage): number[] {

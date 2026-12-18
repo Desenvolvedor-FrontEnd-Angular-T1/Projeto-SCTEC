@@ -2,10 +2,10 @@
 //   ng g c features/inscricoes/minhas-inscricoes
 // Ela não conversa com a lista de cursos: as duas leem a MESMA Store. É isso que é estado GLOBAL.
 import { Component, computed, inject } from '@angular/core';
+import { cancelarInscricao } from '@core/commands/cancelar-inscricao';
+import { AvisoService } from '@core/services/aviso-service';
 import { CursosFacade } from '@core/state/cursos-facade';
 import { SharedModule, formatarQuantidade } from '@shared';
-import { AvisoService } from '@core/services/aviso-service';
-import { cancelarInscricao } from '@core/commands/cancelar-inscricao';
 
 @Component({
   selector: 'app-minhas-inscricoes',

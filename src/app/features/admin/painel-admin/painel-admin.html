@@ -21,6 +21,15 @@
 </div>
 
 <section class="card">
+  <h3><mat-icon>bar_chart</mat-icon> Cursos por área</h3>
+  <ul>
+    @for (linha of relatorio(); track linha) {
+      <li>{{ linha }}</li>
+    }
+  </ul>
+</section>
+
+<section class="card">
   <h3><mat-icon>add_circle</mat-icon> Novo curso</h3>
   <form [formGroup]="form" (ngSubmit)="adicionarCurso()" novalidate class="grade">
     <mat-form-field appearance="outline" class="largo">

@@ -22,7 +22,6 @@
     <input matInput type="search" #campo (input)="buscar(campo.value)" />
     <mat-icon matPrefix aria-hidden="true">search</mat-icon>
   </mat-form-field>
-
   <mat-form-field appearance="outline" class="ordenacao">
     <mat-label>Ordenar por</mat-label>
     <mat-select [value]="ordenacao()" (selectionChange)="ordenarPor($event.value)">
@@ -31,7 +30,6 @@
       }
     </mat-select>
   </mat-form-field>
-
   <!-- role="status": o leitor de tela anuncia a mudança sem tirar o foco do campo -->
   <p class="resultado" role="status">
     {{ cursosFiltrados().length }} de {{ cursos().length }} cursos

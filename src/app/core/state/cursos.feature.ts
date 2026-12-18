@@ -49,6 +49,7 @@ export const cursosFeature = createFeature({
       ...state,
       inscritos: cursoIds,
     })),
+    // Aula 2: curso novo entra no FINAL de uma NOVA lista (imutável)
     on(CursosActions.adicionarCurso, (state, { curso }) => ({
       ...state,
       lista: [...state.lista, curso],

@@ -1,3 +1,5 @@
+// ordenacao-cursos.ts - PADRÃO STRATEGY (comportamental).
+// Cada forma de ordenar é uma "estratégia" com o mesmo formato. Trocar de ordem = trocar de peça.
 import { Curso, NivelCurso } from '@shared/models/curso';
 
 export type IdOrdenacao = 'catalogo' | 'nome' | 'menor-carga' | 'maior-carga' | 'nivel';

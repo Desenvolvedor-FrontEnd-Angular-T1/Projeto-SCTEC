@@ -1,0 +1,11 @@
+[
+  {
+    "id": 2001,
+    "nome": "Oficina: Portfólio no GitHub",
+    "area": "Carreira",
+    "nivel": "Iniciante",
+    "cargaHoraria": 8,
+    "imagem": "https://picsum.photos/seed/oficina-github/800/450",
+    "descricao": "README, commits claros e projetos que mostram o que você sabe fazer."
+  }
+]

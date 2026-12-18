@@ -1,77 +1,50 @@
-// curso-service.spec.ts - INTEGRAÇÃO service + HttpClient + adapter.
-// HttpTestingController = uma "API de mentira": captura o pedido e nós escolhemos a resposta.
-import { provideHttpClient } from '@angular/common/http';
-import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+// curso-service.spec.ts - o service junta QUALQUER lista de fontes. Nenhum HTTP aqui.
 import { TestBed } from '@angular/core/testing';
+import { Observable, of, throwError } from 'rxjs';
+import { FonteDeCursos } from '@core/fontes/fonte-de-cursos';
+import { FONTES_DE_CURSOS } from '@core/fontes/fontes-de-cursos';
 import { Curso } from '@shared/models/curso';
-import { CURSOS_FALSOS } from '../../../testing/cursos-falsos';
-import { responderCursos } from '../../../testing/responder-cursos';
+import { umCurso } from '../../../testing/curso-builder';
 import { CursoService } from './curso-service';
 
-const DO_PARCEIRO = {
-  code: 9,
-  title: 'Curso do parceiro',
-  track: 'Qualidade',
-  difficulty: 'basic',
-  workloadMinutes: 600,
-  summary: 'Resumo.',
-  coverUrl: 'https://picsum.photos/seed/p/800/450',
-};
+function fonte(resposta: Observable<Curso[]>, obrigatoria = false): FonteDeCursos {
+  return { obrigatoria, listar: () => resposta };
+}
 
-describe('CursoService + HttpClient', () => {
-  let service: CursoService;
-  let http: HttpTestingController;
+const falha = () => throwError(() => ({ status: 500 }));
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+function listarCom(fontes: FonteDeCursos[]) {
+  TestBed.configureTestingModule({
+    providers: [{ provide: FONTES_DE_CURSOS, useValue: fontes }],
+  });
+  const resultado = { nomes: [] as string[], status: 0 };
+  TestBed.inject(CursoService)
+    .listar()
+    .subscribe({
+      next: (cursos) => (resultado.nomes = cursos.map((curso) => curso.nome)),
+      error: (erro) => (resultado.status = erro.status),
     });
-    service = TestBed.inject(CursoService);
-    http = TestBed.inject(HttpTestingController);
+  return resultado;
+}
+
+const A = fonte(of([umCurso().comNome('A').construir()]), true);
+const B = fonte(of([umCurso().comNome('B').construir()]));
+const C = fonte(of([umCurso().comNome('C').construir()]));
+
+describe('CursoService + fontes', () => {
+  it('junta os cursos de todas as fontes, na ordem', () => {
+    expect(listarCom([A, B]).nomes).toEqual(['A', 'B']);
   });
 
-  // garante que nenhum pedido ficou sem resposta (e que não houve pedido a mais)
-  afterEach(() => http.verify());
-
-  it('faz um GET e devolve os cursos do portal', () => {
-    let recebidos: Curso[] = [];
-
-    service.listar().subscribe((cursos) => (recebidos = cursos));
-    responderCursos(http, CURSOS_FALSOS);
-
-    expect(recebidos).toEqual(CURSOS_FALSOS);
+  it('aceita uma fonte nova sem mudar o service', () => {
+    expect(listarCom([A, B, C]).nomes).toEqual(['A', 'B', 'C']);
   });
 
-  it('repassa o erro quando a API do portal falha', () => {
-    let status = 0;
-
-    service.listar().subscribe({ error: (erro) => (status = erro.status) });
-    http.expectOne('api/cursos.json').flush('erro', { status: 500, statusText: 'Server Error' });
-    http.match('api/cursos-parceiro.json'); // pedido cancelado junto
-
-    expect(status).toBe(500);
+  it('repassa o erro de uma fonte obrigatória', () => {
+    expect(listarCom([fonte(falha(), true), B]).status).toBe(500);
   });
 
-  it('junta os cursos do portal com os do parceiro, já traduzidos', () => {
-    let nomes: string[] = [];
-
-    service.listar().subscribe((cursos) => (nomes = cursos.map((curso) => curso.nome)));
-    http.expectOne('api/cursos.json').flush(CURSOS_FALSOS);
-    http.expectOne('api/cursos-parceiro.json').flush([DO_PARCEIRO]);
-
-    expect(nomes.length).toBe(3);
-    expect(nomes).toContain('Curso do parceiro');
-  });
-
-  it('se o parceiro falhar, o catálogo do portal continua aparecendo', () => {
-    let recebidos: Curso[] = [];
-
-    service.listar().subscribe((cursos) => (recebidos = cursos));
-    http.expectOne('api/cursos.json').flush(CURSOS_FALSOS);
-    http
-      .expectOne('api/cursos-parceiro.json')
-      .flush('erro', { status: 500, statusText: 'Server Error' });
-
-    expect(recebidos).toEqual(CURSOS_FALSOS);
+  it('ignora a falha de uma fonte opcional', () => {
+    expect(listarCom([A, fonte(falha())]).nomes).toEqual(['A']);
   });
 });

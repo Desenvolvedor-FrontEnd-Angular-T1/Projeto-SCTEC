@@ -2,13 +2,14 @@
 // Criada com: ng g c features/admin/painel-admin
 // Protegida por perfilGuard('admin') no app.routes.ts. O admin cadastra cursos NA STORE (Aula 1):
 // o curso novo aparece na hora em /cursos, sem nenhuma ligação direta entre as páginas.
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, computed, inject } from '@angular/core';
 import { NonNullableFormBuilder, Validators } from '@angular/forms';
 import { AvisoService } from '@core/services/aviso-service';
 import { AuthService } from '@core/auth/auth-service';
 import { CursosFacade } from '@core/state/cursos-facade';
 import { NivelCurso, SharedModule } from '@shared';
 import { criarCurso } from './criar-curso';
+import { relatorioPorArea } from './relatorio-por-area';
 
 @Component({
   selector: 'app-painel-admin',
@@ -24,6 +25,8 @@ export class PainelAdmin implements OnInit {
 
   protected readonly cursos = this.facade.cursos;
   protected readonly totalInscritos = this.facade.totalInscritos;
+
+  protected readonly relatorio = computed(() => relatorioPorArea(this.cursos()));
 
   readonly areas = ['Front-End', 'Back-End', 'Dados', 'Design', 'Mobile'];
   readonly niveis: NivelCurso[] = ['Iniciante', 'Intermediário', 'Avançado'];
